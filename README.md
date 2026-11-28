@@ -13,6 +13,20 @@ npm run storybook
 
 [Storybook を開く](http://localhost:6006)と、各コンポーネントを操作できます。複数の入力欄を組み合わせた例は、`Component → FormControl → FormSample → お問い合わせフォーム` にあります。入力内容は画面内で確認できます。
 
+## Storybook を Cloudflare で公開する
+
+`storybook-static/` を Cloudflare Workers Static Assets で配信します。公開コマンドには、`cf` が対応する Node.js が必要です。たとえば Node.js 24.22 以降の 24 系が使えます。
+
+```sh
+npm ci
+npx --yes cf@1.0.0-rc.6 auth login
+npm run storybook:deploy
+```
+
+ログインは初回だけで済みます。公開コマンドは Storybook をビルドして `design-system-example-components-uisdk` という Worker にデプロイします。公開 URL はデプロイ結果に表示されます。認証やアップロードをせずに検証するには `npm run storybook:deploy -- --dry-run` を実行します。
+
+[Cloudflare CLI の静的ファイル公開手順](https://developers.cloudflare.com/cf/projects/#deploy-a-static-assets-directory)
+
 ## React アプリで使う
 
 `npm run build` で、コンポーネント、型宣言、CSS が `dist/` に出力されます。ローカルパッケージとしてアプリに追加した場合は、コンポーネントと CSS を読み込みます。

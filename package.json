@@ -25,6 +25,7 @@
     "lint:markup": "markuplint \"./src/**/*.{jsx,tsx}\"",
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build",
+    "storybook:deploy": "npm run storybook:build && npx --yes cf@1.0.0-rc.6 deploy ./storybook-static",
     "test": "vitest"
   },
   "dependencies": {
