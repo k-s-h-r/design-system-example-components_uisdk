@@ -1,0 +1,191 @@
+'use client';
+
+import {
+  type CalendarDate,
+  type CalendarDateTime,
+  parseDate,
+  toCalendarDate,
+  type ZonedDateTime,
+} from '@internationalized/date';
+import {
+  CalendarDay,
+  CalendarWeekday,
+  CalendarWeekdays,
+  CalendarWeeks,
+  Calendar as SdkCalendar,
+  CalendarGrid as SdkCalendarGrid,
+} from '@ui-sdk/react/calendar';
+import type { ComponentProps, ReactNode } from 'react';
+import type { VariantProps } from 'tailwind-variants';
+import { composeTailwindRenderProps, tv } from '../utils';
+
+export type DateValue = CalendarDate | CalendarDateTime | ZonedDateTime;
+
+export function dateToISO(value?: DateValue | string | null): string | null | undefined {
+  if (typeof value === 'string') return value;
+  if (value === null) return null;
+  return value ? toCalendarDate(value).toString() : undefined;
+}
+
+const calendarStyles = tv({
+  base: 'inline-flex w-max flex-col items-center text-solid-gray-900',
+  variants: {
+    isDisabled: {
+      true: 'text-solid-gray-420 forced-colors:text-[GrayText]',
+      false: '',
+    },
+    isInvalid: {
+      true: '',
+      false: '',
+    },
+  },
+});
+
+const calendarHeaderStyles = tv({
+  base: 'flex items-center gap-2 p-4',
+});
+
+const calendarGridStyles = tv({
+  base: 'mb-2 w-full table-fixed border-separate border-spacing-1',
+});
+
+const calendarHeaderCellStyles = tv({
+  base: 'h-10 p-0 text-center font-bold',
+});
+
+const calendarGridBodyStyles = tv({
+  base: '[&_td]:p-0',
+});
+
+const calendarCellStyles = tv({
+  base: [
+    'size-10 rounded-full p-0 text-center underline-offset-[calc(3/16*1rem)]',
+    'hover:bg-solid-gray-50 hover:underline active:bg-solid-gray-100',
+    'focus-visible:bg-yellow-300 focus-visible:outline-4 focus-visible:outline-black focus-visible:outline-offset-1 focus-visible:ring-2 focus-visible:ring-yellow-300',
+    'data-selected:border data-selected:border-transparent data-selected:bg-blue-900 data-selected:text-white data-selected:focus-visible:outline-white',
+    'data-disabled:text-solid-gray-420 data-unavailable:text-solid-gray-600 data-unavailable:line-through',
+    'data-today:font-bold data-today:underline',
+  ],
+});
+
+export interface CalendarProps
+  extends Omit<ComponentProps<typeof SdkCalendar>, 'mode' | 'value' | 'defaultValue' | 'onChange'>,
+    VariantProps<typeof calendarStyles> {
+  value?: DateValue | string | null;
+  defaultValue?: DateValue | string | null;
+  minValue?: DateValue;
+  maxValue?: DateValue;
+  defaultFocusedValue?: DateValue;
+  focusedValue?: DateValue;
+  isReadOnly?: boolean;
+  onChange?: (date: CalendarDate | null) => void;
+  onFocusChange?: (date: CalendarDate) => void;
+  isDateUnavailable?: (date: CalendarDate) => boolean;
+}
+
+export function Calendar({
+  className,
+  value,
+  defaultValue,
+  focusedValue,
+  defaultFocusedValue,
+  minValue,
+  maxValue,
+  isDisabled,
+  isInvalid,
+  isReadOnly,
+  onChange,
+  onFocusChange,
+  isDateUnavailable,
+  ...props
+}: CalendarProps) {
+  return (
+    <SdkCalendar
+      aria-label='日付を選択'
+      locale='ja-JP'
+      {...props}
+      mode='single'
+      value={dateToISO(value)}
+      defaultValue={dateToISO(defaultValue)}
+      month={props.month ?? dateToISO(focusedValue)?.slice(0, 7)}
+      defaultMonth={props.defaultMonth ?? dateToISO(defaultFocusedValue)?.slice(0, 7)}
+      min={props.min ?? dateToISO(minValue)}
+      max={props.max ?? dateToISO(maxValue)}
+      unavailable={
+        props.unavailable ?? (isDateUnavailable && ((date) => isDateUnavailable(parseDate(date))))
+      }
+      disabled={props.disabled ?? isDisabled}
+      readOnly={props.readOnly ?? isReadOnly}
+      aria-invalid={props['aria-invalid'] ?? isInvalid}
+      className={(state) =>
+        calendarStyles({
+          isDisabled: state.disabled,
+          className: typeof className === 'function' ? className(state) : className,
+        })
+      }
+      onValueChange={(value, details) => {
+        props.onValueChange?.(value, details);
+        if (!details.canceled) onChange?.(typeof value === 'string' ? parseDate(value) : null);
+      }}
+      onFocusedChange={(value, details) => {
+        props.onFocusedChange?.(value, details);
+        if (value) onFocusChange?.(parseDate(value));
+      }}
+    />
+  );
+}
+
+export type CalendarHeaderProps = ComponentProps<'div'>;
+
+export function CalendarHeader({ className, ...props }: CalendarHeaderProps) {
+  return <div {...props} className={calendarHeaderStyles({ className })} />;
+}
+
+export interface CalendarGridProps
+  extends Omit<ComponentProps<typeof SdkCalendarGrid>, 'children'> {
+  children?: ReactNode | ((date: CalendarDate) => ReactNode);
+}
+
+export function CalendarGrid({ children, className, ...props }: CalendarGridProps) {
+  return (
+    <SdkCalendarGrid
+      {...props}
+      className={composeTailwindRenderProps(className, calendarGridStyles())}
+    >
+      {children != null && typeof children !== 'function' ? (
+        children
+      ) : (
+        <>
+          <CalendarWeekdays>
+            {(index) => <CalendarWeekday index={index} className={calendarHeaderCellStyles()} />}
+          </CalendarWeekdays>
+          <CalendarWeeks className={calendarGridBodyStyles()}>
+            {({ date }) =>
+              typeof children === 'function' ? (
+                children(parseDate(date))
+              ) : (
+                <CalendarCell date={date} />
+              )
+            }
+          </CalendarWeeks>
+        </>
+      )}
+    </SdkCalendarGrid>
+  );
+}
+
+export interface CalendarCellProps extends Omit<ComponentProps<typeof CalendarDay>, 'value'> {
+  date: CalendarDate | string;
+}
+
+export function CalendarCell({ date, className, ...props }: CalendarCellProps) {
+  return (
+    <CalendarDay
+      {...props}
+      value={dateToISO(date)}
+      className={composeTailwindRenderProps(className, calendarCellStyles())}
+    />
+  );
+}
+
+export { calendarCellStyles, calendarGridStyles, calendarHeaderStyles, calendarStyles };
