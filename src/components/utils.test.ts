@@ -40,4 +40,26 @@ describe('components utils merge config', () => {
   it('keeps color merging without enumerating plugin colors explicitly', () => {
     expect(twMerge('text-white text-blue-1000')).toBe('text-blue-1000');
   });
+
+  it.each([
+    ['text-std-16N-7 text-sm', 'text-sm'],
+    ['text-dns-17B-3 text-std-16N-7', 'text-std-16N-7'],
+    ['text-white text-cyan-100', 'text-cyan-100'],
+    ['bg-white text-cyan-100', 'bg-white text-cyan-100'],
+    ['font-bold font-500', 'font-500'],
+    ['font-400 font-700', 'font-700'],
+    ['leading-1-0 leading-tight', 'leading-tight'],
+    ['leading-3 leading-1-0', 'leading-1-0'],
+    ['rounded-sm rounded-8', 'rounded-8'],
+    ['rounded-8 rounded-none', 'rounded-none'],
+    ['shadow-sm shadow-8', 'shadow-8'],
+    ['shadow-8 shadow-none', 'shadow-none'],
+    ['aspect-square aspect-1/1', 'aspect-1/1'],
+    ['aspect-1/1 aspect-auto', 'aspect-auto'],
+    ['list-lower-latin list-disc', 'list-disc'],
+    ['list-disc list-lower-latin list-outside', 'list-lower-latin list-outside'],
+    ['list-disc list-outside list-lower-latin', 'list-outside list-lower-latin'],
+  ])('merges %s to %s', (classes, expected) => {
+    expect(twMerge(classes)).toBe(expected);
+  });
 });
