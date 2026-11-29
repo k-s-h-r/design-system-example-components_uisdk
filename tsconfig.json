@@ -11,7 +11,8 @@
     "target": "esnext",
     "moduleResolution": "bundler",
     "module": "preserve",
-    "types": ["node"],
+    "strict": false,
+    "types": ["node", "vite/client"],
     "paths": {
       "@/*": ["./src/*"]
     }

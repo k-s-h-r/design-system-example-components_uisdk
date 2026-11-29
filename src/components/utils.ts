@@ -13,9 +13,7 @@ export function composeTailwindRenderProps<T>(
 
 export const twMerge = extendTailwindMerge(tailwindMergeConfig);
 
-export const tv = createTV({
-  twMergeConfig: tailwindMergeConfig,
-});
+export const tv = createTV({ twMerge });
 
 export const focusVisibleRing = tv({
   base: ['outline-black outline-offset-2', 'ring-yellow-300'],

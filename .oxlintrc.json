@@ -1,0 +1,37 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "jsx-a11y"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "jsx-a11y/anchor-is-valid": "off",
+    "jsx-a11y/label-has-associated-control": "off",
+    "typescript/no-explicit-any": "warn"
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/components/Link/Link.tsx",
+        "src/components/UtilityLink/UtilityLink.tsx",
+        "src/components/FormControl/FormSample.stories.tsx"
+      ],
+      "rules": {
+        "jsx-a11y/prefer-tag-over-role": "off"
+      }
+    },
+    {
+      "files": ["src/components/Link/NativeLink.tsx"],
+      "rules": {
+        "jsx-a11y/anchor-has-content": "off"
+      }
+    },
+    {
+      "files": ["src/components/FileUpload/FileUpload.tsx"],
+      "rules": {
+        "react/exhaustive-deps": "warn",
+        "react/set-state-in-effect": "warn"
+      }
+    }
+  ]
+}

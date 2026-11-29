@@ -12,8 +12,14 @@ export default defineConfig({
       cssFileName: 'styles',
     },
     emptyOutDir: false,
-    rollupOptions: {
-      external: [/^react(?:-dom)?(?:\/|$)/, /^@ui-sdk\//, '@internationalized/date', 'tailwind-merge', 'tailwind-variants'],
+    rolldownOptions: {
+      external: [
+        /^react(?:-dom)?(?:\/|$)/,
+        /^@ui-sdk\//,
+        '@internationalized/date',
+        'tailwind-merge',
+        'tailwind-variants',
+      ],
       output: { banner: '"use client";' },
     },
   },

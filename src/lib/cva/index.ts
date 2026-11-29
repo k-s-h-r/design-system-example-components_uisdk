@@ -1,11 +1,12 @@
-import { cva as _cva, defineConfig } from 'cva';
+import { cva as baseCva, cx as baseCx, type ClassValue } from 'cva';
+import { defineConfig } from 'cva/config';
 import { extendTailwindMerge } from 'tailwind-merge';
 import { tailwindMergeConfig } from '../tailwind-merge-config';
 
 export const twMerge = extendTailwindMerge(tailwindMergeConfig);
 
 // forced-colors:outline-[Highlight]
-export const focusRing = _cva({
+export const focusRing = baseCva({
   base: ['outline outline-black outline-offset-2', 'ring ring-yellow-300'],
   variants: {
     isFocusVisible: {
@@ -15,8 +16,6 @@ export const focusRing = _cva({
   },
 });
 
-export const { cva, cx, compose } = defineConfig({
-  hooks: {
-    onComplete: (className) => twMerge(className),
-  },
+export const { cva, cx } = defineConfig({
+  cx: (...inputs: ClassValue[]) => twMerge(baseCx(...inputs)),
 });

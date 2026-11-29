@@ -1,11 +1,25 @@
 @layer ui-sdk;
 
 @import "tailwindcss";
+@import "@digital-go-jp/tailwind-theme-plugin/v4";
 @import "tw-animate-css";
-@plugin "@digital-go-jp/tailwind-theme-plugin";
 
 @theme {
+  --breakpoint-desktop: 48rem;
+  --breakpoint-desktop-admin: 62rem;
   --font-mono: "Noto Sans Mono", monospace;
+}
+
+@utility list-circle {
+  list-style-type: circle;
+}
+
+@utility list-square {
+  list-style-type: square;
+}
+
+@utility list-lower-latin {
+  list-style-type: lower-latin;
 }
 
 /* Scale up hit targets on high resolution mobile devices. */

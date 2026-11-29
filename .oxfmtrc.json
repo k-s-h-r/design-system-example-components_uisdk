@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "singleQuote": true,
+  "jsxSingleQuote": true,
+  "sortImports": {
+    "groups": [["builtin", "external"], "internal", ["parent", "sibling", "index"], "unknown"],
+    "newlinesBetween": false,
+    "partitionByComment": true,
+    "partitionByNewline": true
+  },
+  "overrides": [{ "files": ["**/*.css"], "options": { "singleQuote": false } }],
+  "ignorePatterns": ["**/*.mdx"]
+}
