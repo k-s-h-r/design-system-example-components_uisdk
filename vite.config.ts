@@ -19,7 +19,7 @@ export default defineConfig({
         '@internationalized/date',
         'cn',
         'cn/config',
-        'tailwind-variants',
+        'tailwind-variants/lite',
       ],
       output: { banner: '"use client";' },
     },

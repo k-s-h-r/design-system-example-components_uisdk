@@ -1,7 +1,7 @@
 import { Separator } from '@ui-sdk/react/separator';
 import type { ComponentProps } from 'react';
 import type { VariantProps } from 'tailwind-variants';
-import { tv } from 'tailwind-variants';
+import { tv } from '../utils';
 
 // data-[color=gray-420]:border-solid-gray-420 data-[color=gray-536]:border-solid-gray-536 data-[color=black]:border-black
 

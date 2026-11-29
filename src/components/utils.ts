@@ -1,5 +1,5 @@
 import { createTwMerge } from 'cn/config';
-import { createTV } from 'tailwind-variants';
+import { createTV } from 'tailwind-variants/lite';
 import { tailwindMergeConfig } from '../lib/tailwind-merge-config';
 
 export function composeTailwindRenderProps<T>(
