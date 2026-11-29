@@ -1,4 +1,4 @@
-import { extendTailwindMerge } from 'tailwind-merge';
+import { createTwMerge } from 'cn/config';
 import { createTV } from 'tailwind-variants';
 import { tailwindMergeConfig } from '../lib/tailwind-merge-config';
 
@@ -11,7 +11,7 @@ export function composeTailwindRenderProps<T>(
     : twMerge(tw, className);
 }
 
-export const twMerge = extendTailwindMerge(tailwindMergeConfig);
+export const twMerge = createTwMerge(tailwindMergeConfig);
 
 export const tv = createTV({ twMerge });
 

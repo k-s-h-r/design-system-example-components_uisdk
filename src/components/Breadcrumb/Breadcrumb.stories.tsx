@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { twMerge } from 'cn';
 import { useId } from 'react';
-import { twMerge } from 'tailwind-merge';
 import { Breadcrumb, Breadcrumbs, BreadcrumbsLabel } from './';
 import type { BreadcrumbItemData } from './Breadcrumb';
 

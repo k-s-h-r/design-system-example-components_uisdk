@@ -144,8 +144,7 @@ const uniqueTokens = (...groups: ReadonlyArray<readonly string[]>) => [...new Se
 export const tailwindMergeConfig = {
   extend: {
     theme: {
-      // Colors do not need explicit registration because tailwind-merge already
-      // treats arbitrary/custom color names as part of the built-in color groups.
+      // The built-in color groups recognize custom color names.
       text: uniqueTokens(currentTextTokens, legacyTextTokens),
       'font-weight': [...numericFontWeightTokens],
       leading: [...leadingTokens],

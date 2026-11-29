@@ -1,5 +1,5 @@
+import { twMerge } from 'cn';
 import React from 'react';
-import { twMerge } from 'tailwind-merge';
 import { Link, type LinkProps } from '../Link';
 import { tv } from '../utils';
 

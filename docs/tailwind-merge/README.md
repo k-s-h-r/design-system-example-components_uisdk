@@ -1,17 +1,13 @@
-# Tailwind Merge Config
+# Tailwind クラスの結合ルール
 
-このリポジトリの `tailwind-merge` 設定は [`src/lib/tailwind-merge-config.ts`](../../src/lib/tailwind-merge-config.ts) を source of truth にしています。
-
-利用箇所:
-
-- [`src/components/utils.ts`](../../src/components/utils.ts)
+クラスの結合には `cn` の標準ルールを使います。`utils.ts` の `twMerge` と `tv` は、デジタル庁デザインシステムのトークンを追加して使います。[結合処理の設定](../../src/components/utils.ts)・[トークンの定義](../../src/lib/tailwind-merge-config.ts)
 
 ## 方針
 
-- `@digital-go-jp/tailwind-theme-plugin` の theme 定義を基準に、`tailwind-merge` の公式な theme namespace に合わせて登録します。
-- 色は明示列挙しません。`tailwind-merge` の既定設定が custom color names を color group として扱えるためです。
-- `list-lower-latin` / `list-circle` / `list-square` は theme namespace がないため、`classGroups` 側で追加します。
-- 既存コードに旧 typography token が残っているため、repo 互換の legacy token も同じ `text` group に含めています。
+- `@digital-go-jp/tailwind-theme-plugin` のトークンを、`cn` が対応する `theme` の項目に登録します。
+- 独自の色名も `cn` の既定ルールで色として扱います。
+- `list-lower-latin`、`list-circle`、`list-square` は `classGroups` に登録します。
+- 既存コードで使う旧タイポグラフィトークンも `text` に登録します。
 
 ## 登録している namespace
 
@@ -26,14 +22,13 @@
 
 ## 更新手順
 
-1. `@digital-go-jp/tailwind-theme-plugin` の `theme.extend` を確認する。
-2. `tailwind-merge` の対応 namespace に載るものは `theme` に追加する。
-3. namespace が存在しない utility だけ `classGroups` に追加する。
-4. current token を変えたら必要に応じて legacy token の整理も行う。
-5. `npm run test` で [`src/components/utils.test.ts`](../../src/components/utils.test.ts) を含む検証を通す。
+1. `@digital-go-jp/tailwind-theme-plugin` のトークン定義を確認する。
+2. `theme` に対応する項目があるトークンを追加する。
+3. `theme` に項目がないユーティリティを `classGroups` に追加する。
+4. トークンを更新したら、旧トークンが既存コードで使われているかを確認する。
+5. `npm test -- --run` でクラス結合のテストを実行する。[テスト](../../src/components/utils.test.ts)
 
 ## 参照元
 
-- `@digital-go-jp/tailwind-theme-plugin@0.3.4`
-- [tailwind-merge configuration docs](https://github.com/dcastil/tailwind-merge/tree/v3.5.0/docs/configuration.md)
-- [tailwind-merge API reference](https://github.com/dcastil/tailwind-merge/tree/v3.5.0/docs/api-reference.md)
+- [cn の設定 API](https://github.com/shadcn-ui/cn#custom-themes)
+- [デジタル庁の Tailwind テーマ](https://github.com/digital-go-jp/tailwind-theme-plugin)
