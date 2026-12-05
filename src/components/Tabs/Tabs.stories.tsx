@@ -7,6 +7,7 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     activation: { control: 'radio', options: ['automatic', 'manual'] },
+    orientation: { control: 'radio', options: ['horizontal', 'vertical'] },
   },
 } satisfies Meta<typeof Tabs>;
 
@@ -14,19 +15,43 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Basic: Story = {
-  args: { defaultValue: 'overview', activation: 'automatic' },
+  args: { defaultValue: 'overview', activation: 'automatic', orientation: 'horizontal' },
+  decorators: [
+    (Story) => (
+      <div className='max-w-[44rem]'>
+        <Story />
+      </div>
+    ),
+  ],
   render: (args) => (
     <Tabs {...args}>
       <TabsList aria-label='講座案内'>
-        <TabsTab value='overview'>概要</TabsTab>
-        <TabsTab value='schedule'>日程</TabsTab>
+        <TabsTab value='overview'>講座の概要</TabsTab>
+        <TabsTab value='schedule'>開催日程</TabsTab>
+        <TabsTab value='venue'>会場の案内</TabsTab>
+        <TabsTab value='materials'>持ち物</TabsTab>
         <TabsTab value='application'>申込方法</TabsTab>
       </TabsList>
-      <TabsPanel value='overview'>地域の防災について学ぶ講座です。</TabsPanel>
-      <TabsPanel value='schedule'>毎月第2土曜日の午前10時から正午まで開催します。</TabsPanel>
-      <TabsPanel value='application'>
+      <TabsPanel value='overview' className='min-h-50'>
+        地域の防災について学ぶ講座です。
+      </TabsPanel>
+      <TabsPanel value='schedule' className='min-h-50'>
+        毎月第2土曜日の午前10時から正午まで開催します。
+      </TabsPanel>
+      <TabsPanel value='venue' className='min-h-50'>
+        中央公民館の第1会議室で開催します。
+      </TabsPanel>
+      <TabsPanel value='materials' className='min-h-50'>
+        筆記用具をお持ちください。
+      </TabsPanel>
+      <TabsPanel value='application' className='min-h-50'>
         開催日の1週間前までに公民館の窓口でお申し込みください。
       </TabsPanel>
     </Tabs>
   ),
+};
+
+export const Vertical: Story = {
+  ...Basic,
+  args: { ...Basic.args, orientation: 'vertical' },
 };
