@@ -6,7 +6,15 @@ import {
   Radio as SdkRadio,
   RadioGroup as SdkRadioGroup,
 } from '@ui-sdk/react/radio';
-import { type ComponentProps, createContext, type ReactNode, useContext, useId } from 'react';
+import {
+  type ComponentProps,
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useId,
+  useState,
+} from 'react';
 import type { VariantProps } from 'tailwind-variants';
 import { Description } from '../FormControl';
 import {
@@ -117,10 +125,14 @@ const radioGroupItemsStyles = tv({
   },
 });
 
-const RadioInvalidContext = createContext(false);
+const RadioGroupContext = createContext<{
+  invalid: boolean;
+  ariaDisabledValues: Set<string>;
+} | null>(null);
 
 export interface RadioGroupProps
-  extends Omit<ComponentProps<typeof SdkRadioGroup>, 'children' | 'className'>,
+  extends
+    Omit<ComponentProps<typeof SdkRadioGroup>, 'children' | 'className'>,
     VariantProps<typeof radioGroupItemsStyles> {
   className?: string;
   label?: ReactNode;
@@ -136,7 +148,8 @@ export interface RadioGroupProps
 }
 
 export interface RadioProps
-  extends Omit<ComponentProps<typeof SdkRadio>, 'className' | 'children'>,
+  extends
+    Omit<ComponentProps<typeof SdkRadio>, 'className' | 'children'>,
     VariantProps<typeof radioStyles> {
   className?: string;
   children?: ReactNode;
@@ -161,6 +174,7 @@ export function RadioGroup({
   required,
   ...props
 }: RadioGroupProps) {
+  const [ariaDisabledValues] = useState(() => new Set<string>());
   const { contentChildren, descriptionChild, errorMessageChild, labelChild } = splitFieldChildren(
     children,
     { label: label == null, description: description == null, errorMessage: errorMessage == null },
@@ -179,22 +193,39 @@ export function RadioGroup({
         readOnly={readOnly ?? isReadOnly}
         required={required ?? isRequired}
         onValueChange={(value, details) => {
+          if (
+            value !== null &&
+            ariaDisabledValues.has(value) &&
+            (details.reason === 'item-press' || details.reason === 'list-navigation')
+          ) {
+            details.cancel();
+            return;
+          }
           onValueChange?.(value, details);
           if (!details.canceled) onChange?.(value);
         }}
         className={radioGroupItemsStyles({ orientation })}
       >
-        <RadioInvalidContext.Provider value={isInvalid ?? false}>
+        <RadioGroupContext.Provider value={{ invalid: isInvalid ?? false, ariaDisabledValues }}>
           {contentChildren}
-        </RadioInvalidContext.Provider>
+        </RadioGroupContext.Provider>
       </SdkRadioGroup>
       {renderFieldErrorMessage(errorMessage) ?? errorMessageChild}
     </Field>
   );
 }
 
-export function Radio({ children, className, size, disabled, isDisabled, ...props }: RadioProps) {
-  const invalid = useContext(RadioInvalidContext);
+export function Radio({
+  children,
+  className,
+  size,
+  disabled,
+  isDisabled,
+  value,
+  ...props
+}: RadioProps) {
+  const group = useContext(RadioGroupContext);
+  const ariaDisabledValues = group?.ariaDisabledValues;
   const generatedId = useId();
   const controlId = props.id ?? generatedId;
   const labelId = children != null ? `${controlId}-label` : undefined;
@@ -202,25 +233,36 @@ export function Radio({ children, className, size, disabled, isDisabled, ...prop
   const ariaDisabled = props['aria-disabled'] === true || props['aria-disabled'] === 'true';
   const nativeDisabled = disabled ?? isDisabled;
 
+  useEffect(() => {
+    if (!ariaDisabled || !ariaDisabledValues) return;
+    ariaDisabledValues.add(value);
+    return () => {
+      ariaDisabledValues.delete(value);
+    };
+  }, [ariaDisabled, ariaDisabledValues, value]);
+
   return (
     <div className={radioStyles({ size, isDisabled: nativeDisabled || ariaDisabled, className })}>
       <SdkRadio
         {...props}
+        value={value}
         id={controlId}
         aria-labelledby={labelledBy}
-        disabled={nativeDisabled || ariaDisabled}
+        disabled={nativeDisabled}
         className={(state) =>
           boxStyles({
             size,
-            isDisabled: state.disabled,
-            isInvalid: invalid,
+            isDisabled: state.disabled || ariaDisabled,
+            isInvalid: group?.invalid,
             isSelected: state.checked,
           })
         }
       >
         <RadioIndicator
           aria-hidden
-          className={(state) => indicatorStyles({ size, isDisabled: state.disabled })}
+          className={(state) =>
+            indicatorStyles({ size, isDisabled: state.disabled || ariaDisabled })
+          }
         />
       </SdkRadio>
       {labelId && (

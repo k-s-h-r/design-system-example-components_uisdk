@@ -5,7 +5,7 @@ import {
   SeparatedDatePickerDate,
   SeparatedDatePickerMonth,
   SeparatedDatePickerYear,
-} from './SeparatedDatePicker';
+} from '@/components/SeparatedDatePicker';
 
 const meta = {
   title: 'Component/DatePicker/Separated',

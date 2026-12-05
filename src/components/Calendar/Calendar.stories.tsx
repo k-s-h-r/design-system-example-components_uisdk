@@ -1,8 +1,13 @@
 import { parseDate } from '@internationalized/date';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { Calendar, CalendarCell, CalendarGrid, type DateValue } from './Calendar';
-import { CalendarWithMonthYearNavigation } from './CalendarWithMonthYearNavigation';
+import {
+  Calendar,
+  CalendarCell,
+  CalendarGrid,
+  CalendarWithMonthYearNavigation,
+} from '@/components/Calendar';
+import type { DateValue } from '@/components/Calendar/Calendar';
 
 const meta = {
   title: 'Component/Calendar',

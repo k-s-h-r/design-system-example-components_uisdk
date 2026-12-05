@@ -6,7 +6,7 @@ import {
   type HeadingSize,
   HeadingTitle,
   type RuleSize,
-} from './Heading';
+} from '@/components/Heading';
 
 const meta = {
   title: 'Component/Heading',

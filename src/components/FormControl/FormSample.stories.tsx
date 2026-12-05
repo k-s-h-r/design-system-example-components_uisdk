@@ -1,26 +1,26 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { type FormEvent, useState } from 'react';
+import { Button } from '@/components/Button';
+import { Checkbox, CheckboxGroup } from '@/components/Checkbox';
+import { DatePicker } from '@/components/DatePicker';
 import {
-  Button,
-  Checkbox,
-  CheckboxGroup,
-  DatePicker,
   FileUploadArea,
+  FileUploadButtonGroup,
   FileUploadDescription,
+  FileUploadDropHint,
   FileUploadErrorMessages,
+  FileUploadExpandDropAreaToggle,
   FileUploadItems,
   FileUploadLabel,
+  FileUploadOverlay,
   FileUploadRoot,
   FileUploadTriggerButton,
-  Input,
-  Radio,
-  RadioGroup,
-  Select,
-  SelectField,
-  SelectItem,
-  Textarea,
-  TextField,
-} from '../../index';
+} from '@/components/FileUpload';
+import { TextField } from '@/components/FormControl';
+import { Input } from '@/components/InputText';
+import { Radio, RadioGroup } from '@/components/Radio';
+import { Select, SelectField, SelectItem } from '@/components/Select';
+import { Textarea } from '@/components/TextArea';
 
 const meta = {
   title: 'Component/FormControl/FormSample',
@@ -133,18 +133,31 @@ function InquiryForm() {
           <Textarea className='w-full' rows={4} />
         </TextField>
 
-        <FileUploadRoot droppable accept='.pdf,.png' inputName='attachment' maxFileSize='5MB'>
+        <FileUploadRoot
+          droppable
+          dropAreaExpandable
+          accept='.pdf,.png'
+          inputName='attachment'
+          maxFileSize='5MB'
+        >
           <FileUploadLabel bold size='md'>
             添付ファイル
           </FileUploadLabel>
           <FileUploadArea>
-            <FileUploadTriggerButton size='md'>ファイルを選択</FileUploadTriggerButton>
+            <FileUploadButtonGroup>
+              <FileUploadTriggerButton size='md'>ファイルを選択</FileUploadTriggerButton>
+              <FileUploadDropHint>または、このエリア内にドラッグ＆ドロップ</FileUploadDropHint>
+            </FileUploadButtonGroup>
             <FileUploadDescription className='mt-2'>
               PDF または PNG、5 MB まで
             </FileUploadDescription>
+            <FileUploadExpandDropAreaToggle>
+              ドラッグ＆ドロップの範囲をこのブラウザウィンドウ全体に広げる
+            </FileUploadExpandDropAreaToggle>
           </FileUploadArea>
           <FileUploadErrorMessages />
           <FileUploadItems />
+          <FileUploadOverlay />
         </FileUploadRoot>
 
         <div className='flex flex-wrap gap-3'>

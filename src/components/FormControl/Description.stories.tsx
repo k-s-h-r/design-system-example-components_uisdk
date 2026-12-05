@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { Description } from './Description';
+import { Description } from '@/components/FormControl';
 
 const meta = {
   title: 'Component/FormControl/Description',

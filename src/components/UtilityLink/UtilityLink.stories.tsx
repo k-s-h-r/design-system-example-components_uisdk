@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { UtilityLink } from './';
+import { UtilityLink } from '@/components/UtilityLink';
 
 const meta = {
   title: 'Component/UtilityLink',

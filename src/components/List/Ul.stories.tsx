@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { Ul } from './';
+import { Ul } from '@/components/List';
 
 const meta = {
   title: 'Component/List/Ul',

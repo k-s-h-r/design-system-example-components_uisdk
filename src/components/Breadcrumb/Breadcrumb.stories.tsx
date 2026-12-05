@@ -1,8 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { twMerge } from 'cn';
 import { useId } from 'react';
-import { Breadcrumb, Breadcrumbs, BreadcrumbsLabel } from './';
-import type { BreadcrumbItemData } from './Breadcrumb';
+import {
+  Breadcrumb,
+  type BreadcrumbItemData,
+  Breadcrumbs,
+  BreadcrumbsLabel,
+} from '@/components/Breadcrumb';
 
 const meta: Meta<typeof Breadcrumbs> = {
   title: 'Component/Breadcrumb',

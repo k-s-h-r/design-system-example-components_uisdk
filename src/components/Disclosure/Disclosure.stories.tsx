@@ -5,7 +5,7 @@ import {
   DisclosureDefaultIcon,
   DisclosurePanel,
   DisclosureSummary,
-} from './';
+} from '@/components/Disclosure';
 
 const meta = {
   title: 'Component/Disclosure',
@@ -21,12 +21,14 @@ export const Example: Story = {
     return (
       <div className='flex flex-col gap-6'>
         <Disclosure defaultExpanded>
-          <DisclosureSummary>開示情報とは何ですか？</DisclosureSummary>
+          <DisclosureSummary id='disclosure-example-trigger'>
+            開示情報とは何ですか？
+          </DisclosureSummary>
           <DisclosurePanel className='pt-4'>
-            <p className='mb-4'>
-              開示情報は、必要に応じてユーザーが展開して読む補足情報です。
-            </p>
-            <DisclosureBackLink href='#'>ページ上部へ戻る</DisclosureBackLink>
+            <p className='mb-4'>開示情報は、必要に応じてユーザーが展開して読む補足情報です。</p>
+            <DisclosureBackLink href='#disclosure-example-trigger'>
+              「開示情報とは何ですか？」の先頭に戻る
+            </DisclosureBackLink>
           </DisclosurePanel>
         </Disclosure>
 

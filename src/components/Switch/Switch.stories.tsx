@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
-import { Switch } from './Switch';
+import { Switch } from '@/components/Switch';
 
 const meta = {
   title: 'Component/Switch',

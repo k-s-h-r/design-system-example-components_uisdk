@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Divider } from './Divider';
+import { Divider } from '@/components/Divider';
 
 const meta = {
   id: 'Component/Divider',

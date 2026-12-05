@@ -31,11 +31,14 @@ GitHub リポジトリを Workers Builds に接続して公開する場合は、
 
 ## React アプリで使う
 
-`npm run build` で、コンポーネント、型宣言、CSS が `dist/` に出力されます。ローカルパッケージとしてアプリに追加した場合は、コンポーネントと CSS を読み込みます。
+使いたいコンポーネントのソースを、自分のアプリの `src/components/` にコピーします。参照しているコンポーネントや `src/components/utils.ts` も、ディレクトリの構成を保ってコピーし、必要な依存パッケージをアプリに追加します。
+
+`src/index.css` を参考に、Tailwind CSS 4 とデジタル庁デザインシステムのテーマをアプリの CSS に取り込みます。次の例では、`@/` がアプリの `src/` を指します。
 
 ```tsx
-import { Button, Input, TextField } from 'design-system-example-components-uisdk';
-import 'design-system-example-components-uisdk/styles.css';
+import { Button } from '@/components/Button';
+import { TextField } from '@/components/FormControl';
+import { Input } from '@/components/InputText';
 
 export function ContactForm() {
   return (

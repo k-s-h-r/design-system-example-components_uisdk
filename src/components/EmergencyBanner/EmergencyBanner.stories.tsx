@@ -4,7 +4,7 @@ import {
   EmergencyBannerBody,
   EmergencyBannerButton,
   EmergencyBannerHeading,
-} from './EmergencyBanner';
+} from '@/components/EmergencyBanner';
 
 const meta = {
   title: 'Component/EmergencyBanner',

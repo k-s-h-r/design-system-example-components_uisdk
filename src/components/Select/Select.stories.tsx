@@ -1,6 +1,6 @@
 import type { Meta } from '@storybook/react';
-import { Button } from '@/components';
-import { Select, SelectField, SelectItem, SelectSection } from './';
+import { Button } from '@/components/Button';
+import { Select, SelectField, SelectItem, SelectSection } from '@/components/Select';
 
 const meta = {
   title: 'Component/Select',

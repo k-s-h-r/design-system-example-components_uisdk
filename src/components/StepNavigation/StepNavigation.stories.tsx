@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { StepNavigation } from './StepNavigation';
+import { StepNavigation } from '@/components/StepNavigation';
 
 const meta = {
   title: 'Component/StepNavigation',

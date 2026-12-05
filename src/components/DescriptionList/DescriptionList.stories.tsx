@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { DescriptionDetails, DescriptionList, DescriptionTerm } from './DescriptionList';
+import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@/components/DescriptionList';
 
 const meta = {
   title: 'Component/DescriptionList',

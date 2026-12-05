@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { NoticeBlock, NoticeBlockTitle } from './NoticeBlock';
+import { NoticeBlock, NoticeBlockTitle } from '@/components/NoticeBlock';
 
 const meta = {
   title: 'Component/NoticeBlock',

@@ -29,12 +29,24 @@ export function BreadcrumbsLabel(props: BreadcrumbsLabelProps) {
   );
 }
 
-export interface BreadcrumbsProps<T extends object = BreadcrumbItemData>
-  extends Omit<React.ComponentProps<'nav'>, 'children'> {
+export interface BreadcrumbsProps<T extends object = BreadcrumbItemData> extends Omit<
+  React.ComponentProps<'nav'>,
+  'children'
+> {
   children?: React.ReactNode | ((item: T) => React.ReactElement<BreadcrumbProps>);
   items?: Iterable<T>;
   listClassName?: string;
   onAction?: (key: React.Key) => void;
+}
+
+function flattenBreadcrumbChildren(children: React.ReactNode, parentKey = ''): React.ReactNode[] {
+  return React.Children.toArray(children).flatMap((child) => {
+    if (!React.isValidElement<{ children?: React.ReactNode }>(child)) return [child];
+    const key = `${parentKey}${child.key}`;
+    if (child.type === React.Fragment)
+      return flattenBreadcrumbChildren(child.props.children, `${key}/`);
+    return [parentKey ? React.cloneElement(child, { key }) : child];
+  });
 }
 
 export function Breadcrumbs<T extends object>({
@@ -51,7 +63,7 @@ export function Breadcrumbs<T extends object>({
           const id = element.props.id ?? (item as { id?: React.Key }).id;
           return React.cloneElement(element, { id, key: id ?? element.key });
         })
-      : React.Children.toArray(children);
+      : flattenBreadcrumbChildren(children);
   const breadcrumbs = allChildren.filter(
     (child): child is React.ReactElement<BreadcrumbProps> =>
       React.isValidElement(child) && child.type === Breadcrumb,

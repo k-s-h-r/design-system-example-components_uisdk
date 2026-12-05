@@ -1,11 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Fragment } from 'react';
-import { Colors } from './Colors';
+import { Colors } from '@/tokens/Colors';
 
 const meta = {
   title: 'Tokens/Color',
-  component: Fragment,
-} satisfies Meta<typeof Fragment>;
+  component: Colors,
+} satisfies Meta<typeof Colors>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

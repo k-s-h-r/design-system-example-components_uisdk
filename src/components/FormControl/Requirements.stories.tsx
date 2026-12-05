@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { Requirements } from './Requirements';
+import { Requirements } from '@/components/FormControl';
 
 const meta = {
   title: 'Component/FormControl/Requirements',

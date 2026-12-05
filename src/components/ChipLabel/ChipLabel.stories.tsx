@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ChipLabel, type ChipLabelColor, type ChipLabelVariant } from './ChipLabel';
+import { ChipLabel, type ChipLabelColor, type ChipLabelVariant } from '@/components/ChipLabel';
 
 const meta = {
   title: 'Component/ChipLabel',
