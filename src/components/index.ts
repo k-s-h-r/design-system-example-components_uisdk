@@ -78,6 +78,14 @@ export {
   datePickerStyles,
 } from './DatePicker';
 export {
+  DescriptionDetails,
+  type DescriptionDetailsProps,
+  DescriptionList,
+  type DescriptionListProps,
+  DescriptionTerm,
+  type DescriptionTermProps,
+} from './DescriptionList';
+export {
   Dialog,
   DialogClose,
   DialogContent,
@@ -222,6 +230,12 @@ export {
 export { Link, type LinkProps, linkStyles } from './Link';
 export { Ol, olStyles, Ul, ulStyles } from './List';
 export {
+  NoticeBlock,
+  type NoticeBlockProps,
+  NoticeBlockTitle,
+  type NoticeBlockTitleProps,
+} from './NoticeBlock';
+export {
   NotificationBanner,
   NotificationBannerBody,
   NotificationBannerClose,
@@ -232,6 +246,7 @@ export {
   type NotificationBannerType,
 } from './NotificationBanner';
 export { Pagination } from './Pagination';
+export { ProgressIndicator, type ProgressIndicatorProps } from './ProgressIndicator';
 export { Radio, RadioGroup } from './Radio';
 export { ScrollToTopButton, scrollToTopButtonStyles } from './ScrollToTopButton';
 export { Select, SelectField, SelectItem, SelectSection } from './Select';
@@ -251,6 +266,22 @@ export {
   separatedDatePickerInputStyles,
   separatedDatePickerStyles,
 } from './SeparatedDatePicker';
+export {
+  StepNavigation,
+  type StepNavigationProps,
+  type StepNavigationStep,
+} from './StepNavigation';
+export { Switch, type SwitchProps } from './Switch';
 export { Table, Tbody, Td, Th, Thead, Tr, tdStyles, thStyles } from './Table';
+export {
+  Tabs,
+  TabsList,
+  type TabsListProps,
+  TabsPanel,
+  type TabsPanelProps,
+  type TabsProps,
+  TabsTab,
+  type TabsTabProps,
+} from './Tabs';
 export { TextArea, Textarea } from './TextArea';
 export { UtilityLink, utilityLinkStyles } from './UtilityLink';
