@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
-import { Button } from '@/components';
-import { Checkbox } from './Checkbox';
+import { Button } from '@/components/Button';
+import { Checkbox } from '@/components/Checkbox';
 
 const meta = {
   title: 'Component/Checkbox',

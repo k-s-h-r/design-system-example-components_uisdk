@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Pagination } from './';
+import { Pagination } from '@/components/Pagination';
 
 const meta: Meta<typeof Pagination> = {
   title: 'Component/DADS v1/Pagination',

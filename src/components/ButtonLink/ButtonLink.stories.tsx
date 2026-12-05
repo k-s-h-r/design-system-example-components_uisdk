@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { ButtonLink } from './';
+import { ButtonLink } from '@/components/ButtonLink';
 
 const meta = {
   title: 'Component/ButtonLink',

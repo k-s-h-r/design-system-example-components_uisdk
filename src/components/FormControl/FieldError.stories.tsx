@@ -1,6 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { TextField } from '@/components';
-import { FieldError } from './FieldError';
+import { FieldError, TextField } from '@/components/FormControl';
 
 const meta = {
   title: 'Component/FormControl/FieldError',

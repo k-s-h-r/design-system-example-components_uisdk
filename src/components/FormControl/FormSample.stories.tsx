@@ -1,10 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { type FormEvent, useState } from 'react';
+import { Button } from '@/components/Button';
+import { Checkbox, CheckboxGroup } from '@/components/Checkbox';
+import { DatePicker } from '@/components/DatePicker';
 import {
-  Button,
-  Checkbox,
-  CheckboxGroup,
-  DatePicker,
   FileUploadArea,
   FileUploadDescription,
   FileUploadErrorMessages,
@@ -12,15 +11,12 @@ import {
   FileUploadLabel,
   FileUploadRoot,
   FileUploadTriggerButton,
-  Input,
-  Radio,
-  RadioGroup,
-  Select,
-  SelectField,
-  SelectItem,
-  Textarea,
-  TextField,
-} from '../../index';
+} from '@/components/FileUpload';
+import { TextField } from '@/components/FormControl';
+import { Input } from '@/components/InputText';
+import { Radio, RadioGroup } from '@/components/Radio';
+import { Select, SelectField, SelectItem } from '@/components/Select';
+import { Textarea } from '@/components/TextArea';
 
 const meta = {
   title: 'Component/FormControl/FormSample',

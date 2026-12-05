@@ -1,7 +1,7 @@
 import type { Meta } from '@storybook/react';
-import { Button, Description, FieldError, Label, Requirements } from '@/components';
-import { Checkbox } from './Checkbox';
-import { CheckboxGroup } from './CheckboxGroup';
+import { Button } from '@/components/Button';
+import { Checkbox, CheckboxGroup } from '@/components/Checkbox';
+import { Description, FieldError, Label, Requirements } from '@/components/FormControl';
 
 const meta = {
   title: 'Component/CheckboxGroup',

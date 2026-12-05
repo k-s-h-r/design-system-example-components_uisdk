@@ -1,7 +1,7 @@
 import { type CalendarDate, getLocalTimeZone, parseDate, today } from '@internationalized/date';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { Button } from '../Button';
+import { Button } from '@/components/Button';
 import {
   DatePicker,
   DatePickerCalendar,
@@ -10,7 +10,7 @@ import {
   DatePickerDialog,
   DatePickerInput,
   DatePickerPopover,
-} from './DatePicker';
+} from '@/components/DatePicker';
 
 const meta = {
   title: 'Component/DatePicker',

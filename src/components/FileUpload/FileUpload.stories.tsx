@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Requirements } from '../FormControl';
 import {
+  type FileInfo,
   FileUploadArea,
   FileUploadButtonGroup,
   FileUploadDescription,
@@ -13,9 +13,9 @@ import {
   FileUploadRoot,
   FileUploadSelectionSummary,
   FileUploadTriggerButton,
-} from './FileUploadRoot';
-import { fileUploadDefaultMessages } from './messages';
-import type { FileInfo } from './types';
+  fileUploadDefaultMessages,
+} from '@/components/FileUpload';
+import { Requirements } from '@/components/FormControl';
 
 const meta = {
   title: 'Component/FileUpload',

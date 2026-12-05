@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react';
-import { Button } from '@/components';
+import { Button } from '@/components/Button';
 import {
   Dialog,
   DialogContent,
@@ -8,7 +8,7 @@ import {
   DialogOverlay,
   DialogTitle,
   DialogTrigger,
-} from './';
+} from '@/components/Dialog';
 
 const meta = {
   title: 'Component/DADS v1/Dialog',

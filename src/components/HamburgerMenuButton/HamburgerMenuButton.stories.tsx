@@ -1,6 +1,12 @@
 import type { Meta } from '@storybook/react';
-import { Dialog, DialogContent, DialogOverlay, DialogTitle, DialogTrigger } from '@/components';
-import { HamburgerMenuButton } from './';
+import {
+  Dialog,
+  DialogContent,
+  DialogOverlay,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/Dialog';
+import { HamburgerMenuButton } from '@/components/HamburgerMenuButton';
 
 const meta = {
   title: 'Component/HamburgerMenuButton',

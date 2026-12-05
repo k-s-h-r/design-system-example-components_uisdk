@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Link } from './';
+import { Link } from '@/components/Link';
 
 const meta = {
   title: 'Component/Link',

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ProgressIndicator } from './ProgressIndicator';
+import { ProgressIndicator } from '@/components/ProgressIndicator';
 
 const meta = {
   title: 'Component/ProgressIndicator',

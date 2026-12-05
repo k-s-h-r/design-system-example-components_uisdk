@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Table, Tbody, Td, Th, Thead, Tr } from './';
+import { Table, Tbody, Td, Th, Thead, Tr } from '@/components/Table';
 
 const meta = {
   title: 'Component/Table',

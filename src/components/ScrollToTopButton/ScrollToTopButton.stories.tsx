@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { ScrollToTopButton } from './';
+import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 
 const meta = {
   title: 'Component/Deprecated/ScrollToTopButton',

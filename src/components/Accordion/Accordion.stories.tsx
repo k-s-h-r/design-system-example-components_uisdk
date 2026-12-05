@@ -6,7 +6,7 @@ import {
   AccordionDefaultIcon,
   AccordionGroup,
   AccordionSummary,
-} from './';
+} from '@/components/Accordion';
 
 const meta = {
   title: 'Component/Accordion',

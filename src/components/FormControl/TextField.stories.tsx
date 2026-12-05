@@ -1,6 +1,8 @@
 import type { Meta } from '@storybook/react';
-import { Button, InputText, TextArea } from '@/components';
-import { TextField } from './';
+import { Button } from '@/components/Button';
+import { TextField } from '@/components/FormControl';
+import { InputText } from '@/components/InputText';
+import { TextArea } from '@/components/TextArea';
 
 const meta = {
   title: 'Component/FormControl/TextField',

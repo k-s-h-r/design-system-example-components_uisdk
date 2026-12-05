@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from '../Button';
+import { Button } from '@/components/Button';
 import {
   NotificationBanner,
   NotificationBannerBody,
   NotificationBannerClose,
   NotificationBannerMobileClose,
-} from './NotificationBanner';
+} from '@/components/NotificationBanner';
 
 function ExampleBody() {
   return (

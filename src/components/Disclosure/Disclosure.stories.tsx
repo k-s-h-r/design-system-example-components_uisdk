@@ -5,7 +5,7 @@ import {
   DisclosureDefaultIcon,
   DisclosurePanel,
   DisclosureSummary,
-} from './';
+} from '@/components/Disclosure';
 
 const meta = {
   title: 'Component/Disclosure',

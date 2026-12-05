@@ -6,7 +6,7 @@ import {
   LanguageSelectorGlobeIcon,
   LanguageSelectorMenu,
   LanguageSelectorMenuItem,
-} from './LanguageSelector';
+} from '@/components/LanguageSelector';
 
 const meta = {
   title: 'Component/LanguageSelector',

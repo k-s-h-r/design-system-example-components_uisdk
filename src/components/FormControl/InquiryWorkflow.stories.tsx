@@ -1,22 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
-import {
-  Button,
-  DescriptionDetails,
-  DescriptionList,
-  DescriptionTerm,
-  Input,
-  NoticeBlock,
-  NoticeBlockTitle,
-  ProgressIndicator,
-  StepNavigation,
-  Tabs,
-  TabsList,
-  TabsPanel,
-  TabsTab,
-  Textarea,
-  TextField,
-} from '../../index';
+import { Button } from '@/components/Button';
+import { DescriptionDetails, DescriptionList, DescriptionTerm } from '@/components/DescriptionList';
+import { TextField } from '@/components/FormControl';
+import { Input } from '@/components/InputText';
+import { NoticeBlock, NoticeBlockTitle } from '@/components/NoticeBlock';
+import { ProgressIndicator } from '@/components/ProgressIndicator';
+import { StepNavigation } from '@/components/StepNavigation';
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/Tabs';
+import { Textarea } from '@/components/TextArea';
 
 interface InquiryDetails {
   name: string;

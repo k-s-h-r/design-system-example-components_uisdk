@@ -1,6 +1,7 @@
 import type { Meta } from '@storybook/react';
-import { Button, Description, FieldError, Label, Requirements } from '@/components';
-import { Radio, RadioGroup } from './';
+import { Button } from '@/components/Button';
+import { Description, FieldError, Label, Requirements } from '@/components/FormControl';
+import { Radio, RadioGroup } from '@/components/Radio';
 
 const meta = {
   title: 'Component/RadioGroup',
