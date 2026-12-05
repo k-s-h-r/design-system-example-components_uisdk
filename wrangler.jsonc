@@ -1,0 +1,10 @@
+{
+  "name": "design-system-example-components-uisdk",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "npm run storybook:build"
+  },
+  "assets": {
+    "directory": "./storybook-static"
+  }
+}
