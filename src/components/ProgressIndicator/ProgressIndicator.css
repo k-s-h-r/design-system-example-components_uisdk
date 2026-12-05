@@ -1,0 +1,9 @@
+@keyframes dads-progress-indicator-loop {
+  from {
+    transform: translateX(calc(-100% * var(--dads-progress-indicator-direction, 1)));
+  }
+
+  to {
+    transform: translateX(calc(286% * var(--dads-progress-indicator-direction, 1)));
+  }
+}
