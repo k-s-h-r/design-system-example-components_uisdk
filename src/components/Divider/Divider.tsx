@@ -40,7 +40,9 @@ const styles = tv({
 });
 
 export interface SeparatorProps
-  extends Omit<ComponentProps<'div'>, 'color'>,
+  extends
+    Omit<ComponentProps<'div'>, 'color'>,
+    Pick<ComponentProps<typeof Separator>, 'decorative'>,
     VariantProps<typeof styles> {}
 
 export function Divider({

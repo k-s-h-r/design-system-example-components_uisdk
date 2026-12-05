@@ -16,7 +16,6 @@ import { Checkbox } from '../Checkbox';
 import { Label } from '../FormControl';
 import { tv } from '../utils';
 import {
-  FileUpload,
   FileUploadDropArea,
   FileUploadFileInfo,
   FileUploadFileItem,
@@ -24,6 +23,7 @@ import {
   FileUploadFileMarker,
   FileUploadFileMeta,
   FileUploadFileName,
+  FileUploadSurface,
   FileUploadViewportOverlay,
   FileUploadViewportOverlayMessage,
   useFileUpload,
@@ -187,7 +187,7 @@ export function FileUploadRoot(props: FileUploadRootProps) {
         setHasLabel,
       }}
     >
-      <FileUpload
+      <FileUploadSurface
         {...rest}
         className={fileUploadRootStyles({ className })}
         droppable={droppable}
@@ -224,7 +224,7 @@ export function FileUploadRoot(props: FileUploadRootProps) {
           </div>
           {children}
         </FileInput>
-      </FileUpload>
+      </FileUploadSurface>
     </FileUploadRootContext.Provider>
   );
 }

@@ -195,7 +195,17 @@ export interface FileUploadProps
   maxFiles?: number;
 }
 
-export function FileUpload(props: FileUploadProps) {
+export function FileUpload({ children, maxFiles = 1, ...props }: FileUploadProps) {
+  return (
+    <FileUploadSurface {...props} maxFiles={maxFiles}>
+      <FileInput multiple={maxFiles > 1} announcement={() => null}>
+        {children}
+      </FileInput>
+    </FileUploadSurface>
+  );
+}
+
+export function FileUploadSurface(props: FileUploadProps) {
   const { className, droppable = false, hasError = false, maxFiles = 1, ...rest } = props;
 
   return (

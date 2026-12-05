@@ -28,9 +28,9 @@ const languageSelectorButtonStyles = tv({
 const languageSelectorPopoverStyles = tv({
   base: [
     'min-w-fit rounded-8 border border-solid-gray-420 bg-white py-2 shadow-1',
-    'data-starting-style:animate-in data-ending-style:animate-out',
-    'data-starting-style:fade-in-0 data-ending-style:fade-out-0',
-    'data-[side=bottom]:data-starting-style:slide-in-from-top-1 data-[side=bottom]:data-ending-style:slide-out-to-top-1',
+    'motion-safe:transition-[opacity,translate]',
+    'data-starting-style:opacity-0 data-ending-style:opacity-0',
+    'data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=bottom]:data-ending-style:-translate-y-1',
   ],
   variants: {
     isCondensed: {
@@ -193,7 +193,6 @@ export function LanguageSelectorMenuItem({
           >
             <path d='m9.5 18-5.7-5.7 1.5-1.4 4.2 4.3L18.7 6l1.4 1.4L9.5 18Z' />
           </svg>
-          {children}
           {typeof children === 'function' ? children(state) : children}
         </>
       )}

@@ -7,7 +7,7 @@ export const paginationStyles = tv({
   base: '',
 });
 
-type PaginationStyles = VariantProps<typeof paginationStyles> & ComponentProps<'div'>;
+type PaginationStyles = VariantProps<typeof paginationStyles> & ComponentProps<'nav'>;
 
 export interface PaginationProps extends PaginationStyles {
   value: number;
@@ -68,7 +68,7 @@ export const Pagination = (props: PaginationProps) => {
   const isNextDots = value + siblings < total;
 
   return (
-    <div className={paginationStyles({ className })} {...rest}>
+    <nav aria-label='ページナビゲーション' className={paginationStyles({ className })} {...rest}>
       <div className='flex items-center justify-center gap-x-6 md:gap-x-4'>
         {withEdge &&
           (isPrev ? (
@@ -120,7 +120,7 @@ export const Pagination = (props: PaginationProps) => {
           {!isSimple && prevItems}
         </div>
 
-        <div>
+        <div aria-current='page'>
           {value} / {total}
         </div>
 
@@ -175,6 +175,6 @@ export const Pagination = (props: PaginationProps) => {
             <div className='h-12 w-12'></div>
           ))}
       </div>
-    </div>
+    </nav>
   );
 };

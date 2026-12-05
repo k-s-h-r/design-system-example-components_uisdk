@@ -1,4 +1,13 @@
 import type { Meta } from '@storybook/react';
+import {
+  AlertDialog as SdkAlertDialog,
+  AlertDialogBackdrop,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@ui-sdk/react/alert-dialog';
 import { Button } from '@/components/Button';
 import {
   Dialog,
@@ -77,27 +86,27 @@ export const DialogWithHorizontalActions = (_args) => (
   </Dialog>
 );
 
-export const AlertDialog = (_args) => (
-  <Dialog closeOnOutsidePress={false}>
-    <DialogTrigger render={<Button size='lg' variant='primary' />}>ダイアログ表示</DialogTrigger>
-    <DialogOverlay>
-      <DialogContent className='max-w-[35rem]' role='alertdialog' closeButton={false}>
-        {({ close }) => (
-          <>
-            <DialogHeader>
-              <DialogTitle>ダイアログタイトル</DialogTitle>
-              <p className='text-std-16N-7'>
-                これはアラートダイアログの例です。ユーザーにとって緊急性の高い通知内容が入ります。
-              </p>
-            </DialogHeader>
-            <DialogFooter>
-              <Button onPress={close} size='lg' variant='primary'>
-                OK
-              </Button>
-            </DialogFooter>
-          </>
-        )}
-      </DialogContent>
-    </DialogOverlay>
-  </Dialog>
+export const AlertDialog = () => (
+  <SdkAlertDialog>
+    <AlertDialogTrigger render={<Button size='lg' variant='primary' />}>
+      入力内容を破棄する
+    </AlertDialogTrigger>
+    <AlertDialogBackdrop className='fixed inset-0 bg-black/45 motion-safe:transition-opacity data-starting-style:opacity-0 data-ending-style:opacity-0' />
+    <AlertDialogContent className='fixed top-1/2 left-1/2 grid max-h-dvh w-full max-w-[35rem] -translate-1/2 gap-4 overflow-y-auto rounded-xl border border-solid-gray-200 bg-white p-6 shadow-lg desktop:p-10 motion-safe:transition-[opacity,scale] data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0'>
+      <DialogHeader>
+        <AlertDialogTitle className='text-std-24B-150 desktop:text-std-28B-150'>
+          入力内容を破棄しますか？
+        </AlertDialogTitle>
+        <AlertDialogDescription>保存していない入力内容が失われます。</AlertDialogDescription>
+      </DialogHeader>
+      <DialogFooter>
+        <AlertDialogClose render={<Button size='lg' variant='tertiary' />}>
+          キャンセル
+        </AlertDialogClose>
+        <AlertDialogClose render={<Button size='lg' variant='primary' />} value='confirm'>
+          破棄する
+        </AlertDialogClose>
+      </DialogFooter>
+    </AlertDialogContent>
+  </SdkAlertDialog>
 );

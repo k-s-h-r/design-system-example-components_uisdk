@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { type ComponentProps, useState } from 'react';
 import { Button } from '@/components/Button';
 import {
   NotificationBanner,
@@ -17,6 +18,22 @@ function ExampleBody() {
         ダミーテキストは、デザインの作成時に使用される仮の文章です。ダミーテキストは、デザインの作成時に使用される仮の文章です。
       </p>
     </NotificationBannerBody>
+  );
+}
+
+function DismissibleBanner({
+  children,
+  mobile = false,
+  ...props
+}: ComponentProps<typeof NotificationBanner> & { mobile?: boolean }) {
+  const [dismissed, setDismissed] = useState(false);
+  const Close = mobile ? NotificationBannerMobileClose : NotificationBannerClose;
+
+  return dismissed ? null : (
+    <NotificationBanner {...props}>
+      <Close onPress={() => setDismissed(true)} />
+      {children}
+    </NotificationBanner>
   );
 }
 
@@ -57,16 +74,15 @@ export const StandardWithClose: Story = {
   render: () => (
     <div className='flex flex-col gap-8'>
       {(['info1', 'info2', 'warning', 'error', 'success'] as const).map((type) => (
-        <NotificationBanner
+        <DismissibleBanner
           key={type}
           bannerStyle='standard'
           headingLevel='h2'
           title='登録期間が延長されました'
           type={type}
         >
-          <NotificationBannerClose />
           <ExampleBody />
-        </NotificationBanner>
+        </DismissibleBanner>
       ))}
     </div>
   ),
@@ -76,16 +92,15 @@ export const ColorChipWithClose: Story = {
   render: () => (
     <div className='flex flex-col gap-8'>
       {(['info1', 'info2', 'warning', 'error', 'success'] as const).map((type) => (
-        <NotificationBanner
+        <DismissibleBanner
           key={type}
           bannerStyle='color-chip'
           headingLevel='h2'
           title='登録期間が延長されました'
           type={type}
         >
-          <NotificationBannerClose />
           <ExampleBody />
-        </NotificationBanner>
+        </DismissibleBanner>
       ))}
     </div>
   ),
@@ -126,19 +141,19 @@ export const WithActions: Story = {
 
 export const MobileClose: Story = {
   render: () => (
-    <NotificationBanner
+    <DismissibleBanner
       bannerStyle='standard'
       headingLevel='h2'
+      mobile
       title='登録期間が延長されました'
       type='info1'
     >
-      <NotificationBannerMobileClose />
       <NotificationBannerBody>
         <p>
           モバイル向け close ボタンの利用例です。`desktop:hidden` なので小さい viewport
           で確認してください。
         </p>
       </NotificationBannerBody>
-    </NotificationBanner>
+    </DismissibleBanner>
   ),
 };

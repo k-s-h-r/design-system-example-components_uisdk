@@ -22,24 +22,28 @@ export const Example: Story = {
     return (
       <AccordionGroup allowsMultipleExpanded defaultExpandedKeys={['accordion-example-summary-2']}>
         <Accordion id='accordion-example-summary-1'>
-          <AccordionSummary>ダミーテキストとは何ですか？</AccordionSummary>
+          <AccordionSummary id='accordion-example-trigger-1'>
+            ダミーテキストとは何ですか？
+          </AccordionSummary>
           <AccordionContent>
             <p className='mb-4'>これはダミーテキストです。</p>
             <p>
               ダミーテキストは、デザインやレイアウトの作成時に使用される仮の文章です。ダミーテキストを使用すると、デザインの全体像を評価したり、テキストの配置や長さを確認したりすることができます。ダミーテキストは実際の文章ではないので、内容には意味がありません。
             </p>
-            <AccordionBackLink href='#accordion-example-summary-1'>
+            <AccordionBackLink href='#accordion-example-trigger-1'>
               「ダミーテキストとは何ですか？」の先頭に戻る
             </AccordionBackLink>
           </AccordionContent>
         </Accordion>
 
         <Accordion id='accordion-example-summary-2'>
-          <AccordionSummary>ダミーテキストはどのような場合に使用されますか。</AccordionSummary>
+          <AccordionSummary id='accordion-example-trigger-2'>
+            ダミーテキストはどのような場合に使用されますか。
+          </AccordionSummary>
           <AccordionContent>
             これはダミーテキストです。ダミーテキストは、デザインやレイアウトの作成時に使用される仮の文章です。ダミーテキストは実際の文章ではないので、内容には意味がありません。
-            <AccordionBackLink href='#accordion-example-summary-2'>
-              「ダミーテキストとは何ですか？」の先頭に戻る
+            <AccordionBackLink href='#accordion-example-trigger-2'>
+              「ダミーテキストはどのような場合に使用されますか。」の先頭に戻る
             </AccordionBackLink>
           </AccordionContent>
         </Accordion>
@@ -54,6 +58,7 @@ export const CustomIcon: Story = {
       <AccordionGroup defaultExpandedKeys={['item-1']}>
         <Accordion id='item-1'>
           <AccordionSummary
+            id='accordion-custom-icon-trigger'
             icon={({ isExpanded, isDisabled }) => (
               <span
                 className={
@@ -75,7 +80,9 @@ export const CustomIcon: Story = {
           <AccordionContent>
             render props で受け取った状態から、アイコンの見た目を差し替えられます。
             <div className='mt-4'>
-              <AccordionBackLink href='#'>ページ上部へ戻る</AccordionBackLink>
+              <AccordionBackLink href='#accordion-custom-icon-trigger'>
+                「カスタムアイコン」の先頭に戻る
+              </AccordionBackLink>
             </div>
           </AccordionContent>
         </Accordion>

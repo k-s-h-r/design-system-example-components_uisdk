@@ -34,7 +34,7 @@ export const Example: Story = {
   render: () => (
     <div className='h-80'>
       <LanguageSelector>
-        <LanguageSelectorButton aria-label='言語を選択'>
+        <LanguageSelectorButton>
           <LanguageSelectorGlobeIcon />
           <span>Language</span>
           <LanguageSelectorArrowIcon />
@@ -44,6 +44,8 @@ export const Example: Story = {
             <LanguageSelectorMenuItem
               href={lang.url}
               id={lang.code}
+              hrefLang={lang.code}
+              lang={lang.code}
               isCurrent={lang.code === 'ja'}
               key={lang.code}
               textValue={lang.name}
@@ -61,7 +63,7 @@ export const WithoutLabel: Story = {
   render: () => (
     <div className='h-80'>
       <LanguageSelector>
-        <LanguageSelectorButton aria-label='言語を選択' orientation='vertical'>
+        <LanguageSelectorButton orientation='vertical'>
           <LanguageSelectorGlobeIcon />
           <span>Language</span>
           <LanguageSelectorArrowIcon />
@@ -71,6 +73,8 @@ export const WithoutLabel: Story = {
             <LanguageSelectorMenuItem
               href={lang.url}
               id={lang.code}
+              hrefLang={lang.code}
+              lang={lang.code}
               isCurrent={lang.code === 'ja'}
               key={lang.code}
               textValue={lang.name}
