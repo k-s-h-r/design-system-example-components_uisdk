@@ -27,6 +27,8 @@ npm run storybook:deploy
 
 [Cloudflare CLI の静的ファイル公開手順](https://developers.cloudflare.com/cf/projects/#deploy-a-static-assets-directory)
 
+GitHub リポジトリを Workers Builds に接続して公開する場合は、デプロイコマンドに `npx wrangler deploy` を指定します。`wrangler.jsonc` に従って Storybook がビルドされ、`storybook-static/` が配信されます。
+
 ## React アプリで使う
 
 `npm run build` で、コンポーネント、型宣言、CSS が `dist/` に出力されます。ローカルパッケージとしてアプリに追加した場合は、コンポーネントと CSS を読み込みます。
