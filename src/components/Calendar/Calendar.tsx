@@ -28,7 +28,7 @@ export function dateToISO(value?: DateValue | string | null): string | null | un
 }
 
 const calendarStyles = tv({
-  base: 'inline-flex w-max flex-col items-center text-solid-gray-900',
+  base: 'inline-flex w-max flex-col items-center text-oln-16N-100 text-solid-gray-800',
   variants: {
     isDisabled: {
       true: 'text-solid-gray-420 forced-colors:text-[GrayText]',
@@ -46,23 +46,25 @@ const calendarHeaderStyles = tv({
 });
 
 const calendarGridStyles = tv({
-  base: 'mb-2 w-auto table-fixed border-separate border-spacing-1',
+  base: 'mx-3 mb-2 w-auto table-fixed border-collapse',
 });
 
 const calendarHeaderCellStyles = tv({
-  base: 'h-10 p-0 text-center font-bold',
+  base: 'h-12 w-12 p-0 text-center font-bold text-solid-gray-700',
 });
 
 const calendarGridBodyStyles = tv({
-  base: '[&_td]:p-0',
+  base: '[&_td]:p-1',
 });
 
 const calendarCellStyles = tv({
   base: [
-    'size-10 rounded-full p-0 text-center underline-offset-[calc(3/16*1rem)]',
-    'hover:bg-solid-gray-50 hover:border hover:underline active:bg-solid-gray-100',
-    'focus-visible:border-none focus-visible:bg-yellow-300 focus-visible:outline-4 focus-visible:outline-black focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-yellow-300',
-    'data-selected:border data-selected:border-transparent data-selected:bg-blue-900 data-selected:text-white data-selected:focus-visible:outline-white',
+    'relative isolate size-12 text-center outline-none underline-offset-3',
+    'before:pointer-events-none before:absolute before:inset-1 before:-z-10 before:rounded-full',
+    'not-data-selected:not-data-disabled:hover:underline not-data-selected:not-data-disabled:hover:before:border not-data-selected:not-data-disabled:hover:before:border-black not-data-selected:not-data-disabled:hover:before:bg-solid-gray-50',
+    'not-data-selected:not-data-disabled:active:before:bg-solid-gray-100',
+    'focus-visible:z-10 focus-visible:before:bg-yellow-300 focus-visible:before:outline-4 focus-visible:before:outline-black focus-visible:before:outline-offset-2 focus-visible:before:ring-2 focus-visible:before:ring-yellow-300',
+    'data-selected:text-white data-selected:before:border data-selected:before:border-transparent data-selected:before:bg-key-900 data-selected:focus-visible:before:bg-key-900',
     'data-disabled:text-solid-gray-420 data-unavailable:text-solid-gray-600 data-unavailable:line-through',
     'data-today:font-bold data-today:underline',
   ],
