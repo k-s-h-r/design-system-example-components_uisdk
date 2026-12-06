@@ -46,7 +46,7 @@ const calendarHeaderStyles = tv({
 });
 
 const calendarGridStyles = tv({
-  base: 'mb-2 w-full table-fixed border-separate border-spacing-1',
+  base: 'mb-2 w-auto table-fixed border-separate border-spacing-1',
 });
 
 const calendarHeaderCellStyles = tv({
@@ -60,8 +60,8 @@ const calendarGridBodyStyles = tv({
 const calendarCellStyles = tv({
   base: [
     'size-10 rounded-full p-0 text-center underline-offset-[calc(3/16*1rem)]',
-    'hover:bg-solid-gray-50 hover:underline active:bg-solid-gray-100',
-    'focus-visible:bg-yellow-300 focus-visible:outline-4 focus-visible:outline-black focus-visible:outline-offset-1 focus-visible:ring-2 focus-visible:ring-yellow-300',
+    'hover:bg-solid-gray-50 hover:border hover:underline active:bg-solid-gray-100',
+    'focus-visible:border-none focus-visible:bg-yellow-300 focus-visible:outline-4 focus-visible:outline-black focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-yellow-300',
     'data-selected:border data-selected:border-transparent data-selected:bg-blue-900 data-selected:text-white data-selected:focus-visible:outline-white',
     'data-disabled:text-solid-gray-420 data-unavailable:text-solid-gray-600 data-unavailable:line-through',
     'data-today:font-bold data-today:underline',
@@ -69,7 +69,8 @@ const calendarCellStyles = tv({
 });
 
 export interface CalendarProps
-  extends Omit<ComponentProps<typeof SdkCalendar>, 'mode' | 'value' | 'defaultValue' | 'onChange'>,
+  extends
+    Omit<ComponentProps<typeof SdkCalendar>, 'mode' | 'value' | 'defaultValue' | 'onChange'>,
     VariantProps<typeof calendarStyles> {
   value?: DateValue | string | null;
   defaultValue?: DateValue | string | null;
@@ -141,8 +142,10 @@ export function CalendarHeader({ className, ...props }: CalendarHeaderProps) {
   return <div {...props} className={calendarHeaderStyles({ className })} />;
 }
 
-export interface CalendarGridProps
-  extends Omit<ComponentProps<typeof SdkCalendarGrid>, 'children'> {
+export interface CalendarGridProps extends Omit<
+  ComponentProps<typeof SdkCalendarGrid>,
+  'children'
+> {
   children?: ReactNode | ((date: CalendarDate) => ReactNode);
 }
 
@@ -160,8 +163,10 @@ export function CalendarGrid({ children, className, ...props }: CalendarGridProp
             {(index) => <CalendarWeekday index={index} className={calendarHeaderCellStyles()} />}
           </CalendarWeekdays>
           <CalendarWeeks className={calendarGridBodyStyles()}>
-            {({ date }) =>
-              typeof children === 'function' ? (
+            {({ date, hidden }) =>
+              hidden ? (
+                <td aria-hidden='true' />
+              ) : typeof children === 'function' ? (
                 children(parseDate(date))
               ) : (
                 <CalendarCell date={date} />

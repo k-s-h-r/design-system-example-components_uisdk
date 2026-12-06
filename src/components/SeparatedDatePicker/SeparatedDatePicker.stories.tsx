@@ -1,51 +1,64 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  SeparatedDatePicker,
-  SeparatedDatePickerCalendarButton,
-  SeparatedDatePickerDate,
-  SeparatedDatePickerMonth,
-  SeparatedDatePickerYear,
-} from '@/components/SeparatedDatePicker';
+import { DatePicker } from '@/components/DatePicker';
 
 const meta = {
   title: 'Component/DatePicker/Separated',
-  component: SeparatedDatePicker,
+  component: DatePicker,
   tags: ['autodocs'],
-} satisfies Meta<typeof SeparatedDatePicker>;
+} satisfies Meta<typeof DatePicker>;
 
 export default meta;
-
 type Story = StoryObj<typeof meta>;
 
 export const Basic: Story = {
   render: () => (
-    <SeparatedDatePicker description='例：2025年03月23日' label='日付' requirement='required'>
-      <SeparatedDatePickerYear defaultValue='2025' />
-      <SeparatedDatePickerMonth defaultValue='03' />
-      <SeparatedDatePickerDate defaultValue='23' />
-      <SeparatedDatePickerCalendarButton />
-    </SeparatedDatePicker>
+    <DatePicker
+      defaultValue='2026-04-01'
+      description='例：2026年4月1日'
+      label='希望日'
+      layout='separated'
+      name='date'
+      required
+      withCalendar
+    />
   ),
 };
 
 export const ReadOnly: Story = {
   render: () => (
-    <SeparatedDatePicker description='編集不可の例' isReadOnly label='日付' requirement='readonly'>
-      <SeparatedDatePickerYear defaultValue='2025' isReadOnly />
-      <SeparatedDatePickerMonth defaultValue='03' isReadOnly />
-      <SeparatedDatePickerDate defaultValue='23' isReadOnly />
-      <SeparatedDatePickerCalendarButton />
-    </SeparatedDatePicker>
+    <DatePicker
+      defaultValue='2026-04-01'
+      label='確定日'
+      layout='separated'
+      name='date'
+      readOnly
+      requirement='readonly'
+    />
   ),
 };
 
-export const Invalid: Story = {
+export const YearMonth: Story = {
   render: () => (
-    <SeparatedDatePicker errorMessage='＊正しい日付を入力してください。' isInvalid label='日付'>
-      <SeparatedDatePickerYear defaultValue='2025' isInvalid />
-      <SeparatedDatePickerMonth defaultValue='13' isInvalid />
-      <SeparatedDatePickerDate defaultValue='40' isInvalid />
-      <SeparatedDatePickerCalendarButton />
-    </SeparatedDatePicker>
+    <DatePicker
+      defaultValue='2026-04'
+      description='例：2026年4月'
+      label='対象年月'
+      layout='separated'
+      name='yearMonth'
+      precision='year-month'
+    />
+  ),
+};
+
+export const MonthDay: Story = {
+  render: () => (
+    <DatePicker
+      defaultValue='--02-29'
+      description='例：2月29日'
+      label='記念日'
+      layout='separated'
+      name='monthDay'
+      precision='month-day'
+    />
   ),
 };

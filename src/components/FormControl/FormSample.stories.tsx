@@ -118,6 +118,8 @@ function InquiryForm() {
         <DatePicker
           label='希望日'
           description='例：2027年4月1日'
+          errorMessage='希望日を確認してください。'
+          layout='separated'
           requirement='optional'
           name='date'
           size='md'

@@ -52,7 +52,11 @@ export function ContactForm() {
 }
 ```
 
-日付は `onValueChange` で `YYYY-MM-DD` 形式の文字列として受け取れます。ブラウザ標準の選択欄を使う `Select` は、`SelectField` に入れるとラベルやエラーが関連付けられます。ダイアログは `Dialog` の中に `DialogTrigger` と `DialogContent` を置きます。
+`DatePicker` は一体型が既定です。分離型にするには `layout="separated"`、カレンダーを付けるには `withCalendar` を指定します。`onValueChange` とフォーム送信で受け取る文字列は、年月日なら `YYYY-MM-DD`、`precision="year-month"` なら `YYYY-MM`、`precision="month-day"` なら `--MM-DD` です。
+
+従来の組み立て用パーツは、`DatePicker` の `layout`、`precision`、`withCalendar` などのプロパティに移行できます。
+
+ブラウザ標準の選択欄を使う `Select` は、`SelectField` に入れるとラベルやエラーが関連付けられます。ダイアログは `Dialog` の中に `DialogTrigger` と `DialogContent` を置きます。
 
 ## 確認コマンド
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { getLocalTimeZone, today } from '@internationalized/date';
+import { CalendarDate, getLocalTimeZone, today } from '@internationalized/date';
 import {
   CalendarHeading,
   CalendarNext,
@@ -10,28 +10,40 @@ import {
 } from '@ui-sdk/react/calendar';
 import { type ReactNode, useState } from 'react';
 import { Button, buttonStyles } from '../Button';
-import { selectStyles } from '../Select/Select';
-import { tv } from '../utils';
-import { Calendar, CalendarGrid, CalendarHeader, type CalendarProps } from './Calendar';
+import { Select } from '../Select';
+import { composeTailwindRenderProps, tv } from '../utils';
+import {
+  Calendar,
+  CalendarCell,
+  CalendarGrid,
+  CalendarHeader,
+  type CalendarProps,
+} from './Calendar';
 
 const calendarWithMonthYearNavigationStyles = tv({
-  base: 'inline-flex flex-col items-start gap-4',
+  base: 'grid w-[23rem] max-w-full',
 });
 
 const calendarWithMonthYearNavigationActionsStyles = tv({
-  base: 'flex self-stretch justify-between gap-4',
+  base: 'flex w-full justify-between gap-4 p-4',
 });
 
 const calendarWithMonthYearNavigationMonthHeadingStyles = tv({
-  base: 'w-14 text-center text-std-16B-170',
+  base: 'w-14 text-center text-oln-16N-100',
 });
 
 const calendarWithMonthYearNavigationYearSelectStyles = tv({
-  base: 'h-11 py-1',
+  base: 'text-oln-16N-100',
 });
 
 const calendarWithMonthYearNavigationNavButtonStyles = tv({
-  base: 'size-11 min-w-0 p-0',
+  base: 'h-10 min-h-10 w-11 min-w-0',
+});
+
+const japaneseYear = new Intl.DateTimeFormat('ja-JP-u-ca-japanese', {
+  era: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
 });
 
 function ArrowLeftIcon() {
@@ -78,6 +90,8 @@ export function CalendarWithMonthYearNavigation({
   previousMonthLabel = '前の月',
   todayButtonLabel = '今日',
   yearLabel = '年',
+  locale = 'ja-JP',
+  className,
   controller,
   ...props
 }: CalendarWithMonthYearNavigationProps) {
@@ -91,32 +105,58 @@ export function CalendarWithMonthYearNavigation({
 
   return (
     <div className={calendarWithMonthYearNavigationStyles()}>
-      <Calendar {...props} controller={calendar}>
+      <Calendar
+        {...props}
+        className={composeTailwindRenderProps(className, 'w-full')}
+        controller={calendar}
+        locale={locale}
+      >
         {(state) => (
           <>
-            <CalendarHeader className='w-full gap-2'>
+            <CalendarHeader className='w-full flex-wrap justify-center'>
               <CalendarYearSelect
                 aria-label={yearLabel}
-                className={selectStyles({
-                  className: calendarWithMonthYearNavigationYearSelectStyles({
-                    className: 'w-auto appearance-auto pr-2',
-                  }),
-                })}
-              />
-              <CalendarPrevious className={navStyles} aria-label={previousMonthLabel}>
-                <ArrowLeftIcon />
-              </CalendarPrevious>
-              <CalendarHeading className={calendarWithMonthYearNavigationMonthHeadingStyles()}>
-                {({ month }) => `${Number(month.slice(5))}月`}
-              </CalendarHeading>
-              <CalendarNext className={navStyles} aria-label={nextMonthLabel}>
-                <ArrowRightIcon />
-              </CalendarNext>
+                render={
+                  <Select
+                    blockSize='sm'
+                    outerClassName='min-w-46 flex-1 [&_svg]:right-2'
+                    className={calendarWithMonthYearNavigationYearSelectStyles()}
+                  />
+                }
+              >
+                {({ options }) =>
+                  options.map(({ value, label, disabled }) => (
+                    <option key={value} value={value} disabled={disabled}>
+                      {locale.startsWith('ja')
+                        ? `${label}(${japaneseYear.format(new CalendarDate(value, 1, 1).toDate('UTC'))})`
+                        : label}
+                    </option>
+                  ))
+                }
+              </CalendarYearSelect>
+              <div className='flex items-center'>
+                <CalendarPrevious className={navStyles} aria-label={previousMonthLabel}>
+                  <ArrowLeftIcon />
+                </CalendarPrevious>
+                <CalendarHeading className={calendarWithMonthYearNavigationMonthHeadingStyles()}>
+                  {({ month }) => `${Number(month.slice(5))}月`}
+                </CalendarHeading>
+                <CalendarNext className={navStyles} aria-label={nextMonthLabel}>
+                  <ArrowRightIcon />
+                </CalendarNext>
+              </div>
             </CalendarHeader>
-            <CalendarGrid />
-            <div
-              className={calendarWithMonthYearNavigationActionsStyles({ className: 'px-4 pb-4' })}
-            >
+            <CalendarGrid className='mb-0 w-[calc(100%-1.5rem)] border-spacing-2 text-oln-16N-100 text-solid-gray-800 [&_th]:text-solid-gray-700'>
+              {(date) => (
+                <CalendarCell
+                  date={date}
+                  className='data-today:focus-visible:font-normal data-today:focus-visible:no-underline data-selected:focus-visible:outline-black'
+                >
+                  {date.day}
+                </CalendarCell>
+              )}
+            </CalendarGrid>
+            <div className={calendarWithMonthYearNavigationActionsStyles()}>
               <Button
                 variant='tertiary'
                 size='sm'
