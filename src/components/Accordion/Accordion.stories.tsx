@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { useArgs } from 'storybook/preview-api';
 import {
   Accordion,
   AccordionBackLink,
@@ -16,6 +17,31 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const Playground: StoryObj<{ opened: boolean; label: string }> = {
+  args: { opened: false, label: 'ダミーテキストとは何ですか？' },
+  render: ({ opened, label }) => {
+    const [, updateArgs] = useArgs<{ opened: boolean; label: string }>();
+
+    return (
+      <AccordionGroup
+        aria-label='アコーディオンの表示例'
+        value={opened ? ['playground'] : []}
+        onValueChange={(value) => updateArgs({ opened: value.includes('playground') })}
+      >
+        <Accordion value='playground'>
+          <AccordionSummary id='accordion-playground-trigger'>{label}</AccordionSummary>
+          <AccordionContent>
+            <p className='mb-4'>ダミーテキストはレイアウトを確認するための仮の文章です。</p>
+            <AccordionBackLink href='#accordion-playground-trigger'>
+              「{label}」の先頭に戻る
+            </AccordionBackLink>
+          </AccordionContent>
+        </Accordion>
+      </AccordionGroup>
+    );
+  },
+};
 
 export const Example: Story = {
   render: () => {
