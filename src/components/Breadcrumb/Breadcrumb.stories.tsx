@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { twMerge } from 'cn';
 import { useId } from 'react';
 import {
   Breadcrumb,
@@ -134,12 +133,15 @@ export const WithHomeIcon: Story = {
         <BreadcrumbsLabel className='sr-only' id={`${breadcrumbsId}-label`}>
           現在位置
         </BreadcrumbsLabel>
-        <Breadcrumb href='/' linkClassName='inline-flex items-center gap-1'>
-          <svg aria-hidden={true} fill='none' height='16' viewBox='0 0 16 16' width='16'>
-            <path
-              d='M3 13.6666V6.16667L7.99998 2.40387L13 6.16667V13.6666H9.26922V9.2051H6.73075V13.6666H3Z'
-              fill='currentColor'
-            />
+        <Breadcrumb href='/'>
+          <svg
+            aria-hidden={true}
+            className='mr-1 inline-block size-4 align-[-0.15em]'
+            height='16'
+            viewBox='0 0 16 16'
+            width='16'
+          >
+            <path d='M3 13L3 6L8 2L13 6V13H9V9H7V13H3Z' fill='currentColor' />
           </svg>
           ホーム
         </Breadcrumb>
@@ -156,14 +158,8 @@ export const WithVisibleLabel: Story = {
     const breadcrumbsId = useId();
 
     return (
-      <Breadcrumbs
-        {...args}
-        aria-labelledby={`${breadcrumbsId}-label`}
-        className={twMerge('flex gap-1 items-baseline', args.className)}
-      >
-        <BreadcrumbsLabel className='flex-none text-dns-16N-120' id={`${breadcrumbsId}-label`}>
-          現在位置：
-        </BreadcrumbsLabel>
+      <Breadcrumbs {...args} aria-labelledby={`${breadcrumbsId}-label`}>
+        <BreadcrumbsLabel id={`${breadcrumbsId}-label`}>現在位置：</BreadcrumbsLabel>
         <Breadcrumb href='/'>ホーム</Breadcrumb>
         <Breadcrumb href='/2'>組織情報</Breadcrumb>
         <Breadcrumb href='/3'>長いページタイトルが入ります長いページタイトルが入ります</Breadcrumb>
