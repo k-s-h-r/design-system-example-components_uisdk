@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
-import { Switch } from '@/components/Switch';
+import { ModeSwitch, Switch } from '@/components/Switch';
 
 const meta = {
   title: 'Component/Switch',
@@ -18,6 +18,17 @@ export const Playground: Story = {
       <Switch key={String(args.defaultChecked)} {...args} />
       更新通知
     </label>
+  ),
+};
+
+export const Mode: Story = {
+  render: (args) => (
+    <ModeSwitch
+      key={String(args.defaultChecked)}
+      {...args}
+      leftLabel='リスト表示'
+      rightLabel='カレンダー表示'
+    />
   ),
 };
 

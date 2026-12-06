@@ -163,6 +163,8 @@ export {
   type StepNavigationStep,
   Switch,
   type SwitchProps,
+  ModeSwitch,
+  type ModeSwitchProps,
   Table,
   Tabs,
   TabsList,

@@ -232,7 +232,7 @@ export {
   type StepNavigationProps,
   type StepNavigationStep,
 } from './StepNavigation';
-export { Switch, type SwitchProps } from './Switch';
+export { ModeSwitch, type ModeSwitchProps, Switch, type SwitchProps } from './Switch';
 export { Table, Tbody, Td, Th, Thead, Tr, tdStyles, thStyles } from './Table';
 export {
   Tabs,

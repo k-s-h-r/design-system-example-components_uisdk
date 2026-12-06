@@ -1,1 +1,1 @@
-export { Switch, type SwitchProps } from './Switch';
+export { ModeSwitch, type ModeSwitchProps, Switch, type SwitchProps } from './Switch';
