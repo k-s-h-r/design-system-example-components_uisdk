@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Pagination, PaginationNext, PaginationPrevious } from '@ui-sdk/react/pagination';
 import { useState } from 'react';
-import { Button, buttonStyles } from '@/components/Button';
+import { Button } from '@/components/Button';
 import { ChipLabel } from '@/components/ChipLabel';
-import { Table, Tbody, Td, Th, Thead, Tr } from '@/components/Table';
+import { DataTable, type DataTableColumn, type DataTableSortState } from '@/components/DataTable';
+import { PageNavigation } from '@/components/PageNavigation';
 import { TableControl, TableControlPageSize, TableControlSearch } from '@/components/TableControl';
 
 const meta = {
@@ -27,16 +27,37 @@ const applications = Array.from({ length: 24 }, (_, index) => ({
   status: statuses[Math.floor(index / services.length) % statuses.length],
 }));
 
+type Application = (typeof applications)[number];
+
+const columns: DataTableColumn<Application>[] = [
+  { id: 'id', header: '申請番号', sortable: true, rowHeader: true, renderCell: (row) => row.id },
+  { id: 'service', header: '申請種別', sortable: true, renderCell: (row) => row.service },
+  {
+    id: 'status',
+    header: 'ステータス',
+    renderCell: ({ status }) => (
+      <ChipLabel color={status.color} variant='filled-outline'>
+        {status.label}
+      </ChipLabel>
+    ),
+  },
+];
+
 function ApplicationsTable() {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
+  const [sort, setSort] = useState<DataTableSortState | null>(null);
   const results = applications.filter(({ id, service, status }) =>
     [id, service, status.label].some((value) => value.toLowerCase().includes(query.toLowerCase())),
   );
-  const pageCount = Math.max(1, Math.ceil(results.length / pageSize));
+  if (sort) {
+    const field = sort.columnId === 'service' ? 'service' : 'id';
+    const direction = sort.direction === 'ascending' ? 1 : -1;
+    results.sort((a, b) => direction * a[field].localeCompare(b[field], 'ja'));
+  }
+  const pageCount = Math.ceil(results.length / pageSize);
   const visible = results.slice((page - 1) * pageSize, page * pageSize);
-  const stepClass = buttonStyles({ variant: 'secondary', className: 'min-w-fit px-3' });
   const csv = [
     '申請番号,申請種別,ステータス',
     ...results.map(({ id, service, status }) => `${id},${service},${status.label}`),
@@ -70,36 +91,20 @@ function ApplicationsTable() {
           resultCount={results.length}
         />
       </TableControl>
-      <Table>
-        <caption className='sr-only'>申請一覧</caption>
-        <Thead className='bg-solid-gray-50'>
-          <Tr>
-            <Th scope='col'>申請番号</Th>
-            <Th scope='col'>申請種別</Th>
-            <Th scope='col'>ステータス</Th>
-          </Tr>
-        </Thead>
-        <Tbody>
-          {visible.map(({ id, service, status }) => (
-            <Tr key={id}>
-              <Th className='py-2' scope='row'>
-                {id}
-              </Th>
-              <Td className='py-2'>{service}</Td>
-              <Td className='py-2'>
-                <ChipLabel color={status.color} variant='filled-outline'>
-                  {status.label}
-                </ChipLabel>
-              </Td>
-            </Tr>
-          ))}
-          {visible.length === 0 && (
-            <Tr>
-              <Td colSpan={3}>該当する申請はありません。</Td>
-            </Tr>
-          )}
-        </Tbody>
-      </Table>
+      <DataTable
+        caption='申請一覧'
+        columns={columns}
+        emptyMessage='該当する申請はありません。'
+        getRowId={(row) => row.id}
+        rows={visible}
+        sort={{
+          value: sort,
+          onChange: (value) => {
+            setSort(value);
+            setPage(1);
+          },
+        }}
+      />
       <TableControl
         actions={
           <TableControlPageSize
@@ -112,25 +117,18 @@ function ApplicationsTable() {
           />
         }
       >
-        <Pagination
+        <PageNavigation
           aria-label='申請一覧のページ'
-          className='flex items-center gap-3 tabular-nums'
           onPageChange={setPage}
           page={page}
           pageCount={pageCount}
-        >
-          <PaginationPrevious className={stepClass}>前へ</PaginationPrevious>
-          <span aria-current='page'>
-            {page} / {pageCount}
-          </span>
-          <PaginationNext className={stepClass}>次へ</PaginationNext>
-        </Pagination>
+        />
       </TableControl>
     </div>
   );
 }
 
 export const Applications: Story = {
-  name: '申請一覧の検索・ページ移動・表示件数',
+  name: '申請一覧の検索・並べ替え・ページ移動',
   render: () => <ApplicationsTable />,
 };

@@ -1,0 +1,15 @@
+export {
+  ModalDialog,
+  ModalDialogAction,
+  ModalDialogActions,
+  ModalDialogBody,
+  ModalDialogClose,
+  ModalDialogContent,
+  type ModalDialogContentProps,
+  ModalDialogDescription,
+  ModalDialogHeader,
+  ModalDialogHeading,
+  type ModalDialogProps,
+  ModalDialogScrollArea,
+  ModalDialogTrigger,
+} from './ModalDialog';

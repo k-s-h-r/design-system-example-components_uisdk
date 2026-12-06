@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { NavigationMenuLink } from '@ui-sdk/react/navigation-menu';
-import { useId, useState } from 'react';
-import { HeaderContainer } from '.';
+import { HeaderContainer, type HeaderContainerProps } from '.';
+import { Drawer, DrawerPanel, DrawerTrigger } from '../Drawer';
 import { HamburgerMenuButton } from '../HamburgerMenuButton/HamburgerMenuButton';
 import { HorizontalMenu } from '../HorizontalMenu';
 import { MegaMenu } from '../MegaMenu';
 import { MenuList, MenuListItem, MenuListLink } from '../MenuList';
 import { MenuListBox } from '../MenuListBox';
+import { MobileMenu } from '../MobileMenu';
 
 const destinations = [
   { href: 'https://design.digital.go.jp/dads/components/', label: 'コンポーネント一覧' },
@@ -93,43 +94,51 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function ResponsiveHeader(args: import('.').HeaderContainerProps) {
-  const [open, setOpen] = useState(false);
-  const id = useId();
+function ResponsiveHeader(args: HeaderContainerProps) {
   return (
-    <HeaderContainer
-      {...args}
-      mobileMenuButton={
-        <HamburgerMenuButton
-          aria-controls={id}
-          aria-expanded={open}
-          label={{ open: 'メニュー', close: '閉じる' }}
-          onClick={() => setOpen(!open)}
-          orientation='horizontal'
+    <Drawer side='right'>
+      <HeaderContainer
+        {...args}
+        mobileMenuButton={
+          <DrawerTrigger
+            render={
+              <HamburgerMenuButton
+                label={{ open: 'メニュー', close: '閉じる' }}
+                orientation='horizontal'
+              />
+            }
+          />
+        }
+      />
+      <DrawerPanel title='メニュー'>
+        <MobileMenu
+          aria-label='グローバルナビゲーション'
+          items={[
+            {
+              kind: 'link',
+              href: 'https://design.digital.go.jp/dads/',
+              label: 'ホーム',
+              'aria-current': 'page',
+            },
+            {
+              kind: 'group',
+              id: 'components',
+              label: 'コンポーネント',
+              links: [
+                { kind: 'link', ...destinations[0] },
+                { kind: 'link', ...destinations[1] },
+                { kind: 'link', ...destinations[2] },
+              ],
+            },
+            {
+              kind: 'link',
+              href: 'https://design.digital.go.jp/dads/resources/',
+              label: 'リソース',
+            },
+          ]}
         />
-      }
-      mobileMenu={
-        <nav id={id} hidden={!open} aria-label='グローバルナビゲーション'>
-          <MenuList>
-            <MenuListItem>
-              <MenuListLink href='https://design.digital.go.jp/dads/' aria-current='page'>
-                ホーム
-              </MenuListLink>
-            </MenuListItem>
-            {destinations.map(({ href, label }) => (
-              <MenuListItem key={href}>
-                <MenuListLink href={href}>{label}</MenuListLink>
-              </MenuListItem>
-            ))}
-            <MenuListItem>
-              <MenuListLink href='https://design.digital.go.jp/dads/resources/'>
-                リソース
-              </MenuListLink>
-            </MenuListItem>
-          </MenuList>
-        </nav>
-      }
-    />
+      </DrawerPanel>
+    </Drawer>
   );
 }
 

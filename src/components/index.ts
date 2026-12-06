@@ -50,6 +50,13 @@ export {
 export { ChipTag, type ChipTagProps } from './ChipTag';
 export { Combobox, type ComboboxOption, type ComboboxProps } from './Combobox';
 export {
+  DataTable,
+  type DataTableColumn,
+  type DataTableProps,
+  type DataTableSelection,
+  type DataTableSortState,
+} from './DataTable';
+export {
   DatePicker,
   type DatePickerChangeDetails,
   type DatePickerPrecision,
@@ -83,6 +90,13 @@ export {
   DisclosureSummary,
 } from './Disclosure';
 export { Divider } from './Divider';
+export {
+  Drawer,
+  DrawerPanel,
+  type DrawerPanelProps,
+  type DrawerProps,
+  DrawerTrigger,
+} from './Drawer';
 export {
   EmergencyBanner,
   EmergencyBannerBody,
@@ -229,6 +243,28 @@ export {
 } from './MenuList';
 export { MenuListBox, MenuListBoxClose, type MenuListBoxProps } from './MenuListBox';
 export {
+  MobileMenu,
+  type MobileMenuGroup,
+  type MobileMenuItem,
+  type MobileMenuLink,
+  type MobileMenuProps,
+} from './MobileMenu';
+export {
+  ModalDialog,
+  ModalDialogAction,
+  ModalDialogActions,
+  ModalDialogBody,
+  ModalDialogClose,
+  ModalDialogContent,
+  type ModalDialogContentProps,
+  ModalDialogDescription,
+  ModalDialogHeader,
+  ModalDialogHeading,
+  type ModalDialogProps,
+  ModalDialogScrollArea,
+  ModalDialogTrigger,
+} from './ModalDialog';
+export {
   NoticeBlock,
   type NoticeBlockProps,
   NoticeBlockTitle,
@@ -244,6 +280,7 @@ export {
   type NotificationBannerStyle,
   type NotificationBannerType,
 } from './NotificationBanner';
+export { PageNavigation, type PageNavigationProps } from './PageNavigation';
 export { Pagination } from './Pagination';
 export { ProgressIndicator, type ProgressIndicatorProps } from './ProgressIndicator';
 export { Radio, RadioGroup } from './Radio';

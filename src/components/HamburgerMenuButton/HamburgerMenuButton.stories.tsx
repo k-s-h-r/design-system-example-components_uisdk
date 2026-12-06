@@ -1,15 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import {
-  Drawer,
-  DrawerBackdrop,
-  DrawerClose,
-  DrawerContent,
-  DrawerTitle,
-  DrawerTrigger,
-} from '@ui-sdk/react/drawer';
-import { Button } from '@/components/Button';
+import { Drawer, DrawerPanel, DrawerTrigger } from '@/components/Drawer';
 import { HamburgerMenuButton } from '@/components/HamburgerMenuButton';
-import { Link } from '@/components/Link';
+import { MobileMenu } from '@/components/MobileMenu';
 
 const meta = {
   title: 'Component/HamburgerMenuButton',
@@ -22,37 +14,21 @@ const meta = {
     },
   },
   render: (args) => (
-    <Drawer modal side='right'>
+    <Drawer side='right'>
       <DrawerTrigger render={<HamburgerMenuButton {...args} />} />
-      <DrawerBackdrop className='bg-black/45' />
-      <DrawerContent className='flex h-dvh w-full max-w-sm flex-col gap-4 bg-white p-6 shadow-2'>
-        <div className='flex items-center justify-between gap-4 border-b border-solid-gray-420 pb-4'>
-          <DrawerTitle className='text-std-20B-150'>{args.label.open}</DrawerTitle>
-          <DrawerClose render={<Button size='sm' variant='tertiary' />}>
-            {args.label.close ?? args.label.open}
-          </DrawerClose>
-        </div>
-        <nav aria-label={args.label.open} className='min-h-0 flex-1 overflow-y-auto'>
-          <ul className='grid gap-2'>
-            <li>
-              <Link
-                className='flex min-h-11 items-center px-2'
-                href='https://design.digital.go.jp/dads/'
-              >
-                デザインシステム
-              </Link>
-            </li>
-            <li>
-              <Link
-                className='flex min-h-11 items-center px-2'
-                href='https://design.digital.go.jp/dads/components/'
-              >
-                コンポーネント
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      </DrawerContent>
+      <DrawerPanel title={args.label.open} closeLabel={args.label.close}>
+        <MobileMenu
+          aria-label={args.label.open}
+          items={[
+            { kind: 'link', href: 'https://design.digital.go.jp/dads/', label: 'デザインシステム' },
+            {
+              kind: 'link',
+              href: 'https://design.digital.go.jp/dads/components/',
+              label: 'コンポーネント',
+            },
+          ]}
+        />
+      </DrawerPanel>
     </Drawer>
   ),
 } satisfies Meta<typeof HamburgerMenuButton>;

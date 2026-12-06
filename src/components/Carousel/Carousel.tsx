@@ -13,6 +13,11 @@ import {
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/react/collapsible';
 import type { ComponentProps } from 'react';
 import { buttonStyles } from '../Button';
+import {
+  PageNavigationArrow,
+  pageNavigationArrowClassName,
+  PageNavigationCounter,
+} from '../PageNavigation/PageNavigation';
 import { tv } from '../utils';
 
 const focusRing =
@@ -38,10 +43,7 @@ const indicatorStyles = tv({
     'data-selected:before:border-white forced-colors:data-selected:outline forced-colors:data-selected:outline-[Highlight]',
   ],
 });
-const previousNextClass = buttonStyles({
-  variant: 'secondary',
-  className: 'size-11 min-h-11 min-w-11 p-0',
-});
+const previousNextClass = pageNavigationArrowClassName();
 
 export interface CarouselSlide {
   id: string;
@@ -67,16 +69,9 @@ function SlideImage({ slide }: { slide: CarouselSlide }) {
   );
 }
 
-function Chevron({ direction }: { direction: 'left' | 'right' | 'down' }) {
+function ChevronDown() {
   return (
-    <svg
-      aria-hidden='true'
-      className={direction === 'left' ? 'rotate-90' : direction === 'right' ? '-rotate-90' : ''}
-      fill='none'
-      height='16'
-      viewBox='0 0 16 16'
-      width='16'
-    >
+    <svg aria-hidden='true' fill='none' height='16' viewBox='0 0 16 16' width='16'>
       <path d='M3 6l5 5 5-5' stroke='currentColor' strokeWidth='1.5' />
     </svg>
   );
@@ -135,7 +130,7 @@ export function Carousel({ className, label, slides, ...props }: CarouselProps) 
                         src={next.src}
                       />
                       <span className='flex items-center gap-2'>
-                        次のスライド <Chevron direction='right' />
+                        次のスライド <PageNavigationArrow direction='next' />
                       </span>
                     </CarouselNext>
                   </div>
@@ -145,16 +140,11 @@ export function Carousel({ className, label, slides, ...props }: CarouselProps) 
                   {!open && (
                     <div className='flex items-center gap-2 @min-[64rem]/carousel:hidden'>
                       <CarouselPrevious aria-label='前のスライド' className={previousNextClass}>
-                        <Chevron direction='left' />
+                        <PageNavigationArrow direction='previous' />
                       </CarouselPrevious>
-                      <span aria-hidden='true' className='tabular-nums'>
-                        {page} / {slides.length}
-                      </span>
-                      <span className='sr-only'>
-                        {slides.length}枚中{page}枚目
-                      </span>
+                      <PageNavigationCounter page={page} pageCount={slides.length} unit='枚' />
                       <CarouselNext aria-label='次のスライド' className={previousNextClass}>
-                        <Chevron direction='right' />
+                        <PageNavigationArrow direction='next' />
                       </CarouselNext>
                     </div>
                   )}
@@ -166,7 +156,7 @@ export function Carousel({ className, label, slides, ...props }: CarouselProps) 
                   >
                     すべてのスライド
                     <span className={open ? 'rotate-180' : undefined}>
-                      <Chevron direction='down' />
+                      <ChevronDown />
                     </span>
                   </CollapsibleTrigger>
                   {!open && (
