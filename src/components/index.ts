@@ -37,6 +37,8 @@ export {
   calendarWithMonthYearNavigationStyles,
   calendarWithMonthYearNavigationYearSelectStyles,
 } from './Calendar';
+export { Card, type CardProps } from './Card';
+export { Carousel, type CarouselProps, type CarouselSlide } from './Carousel';
 export { Checkbox, CheckboxGroup } from './Checkbox';
 export {
   ChipLabel,
@@ -45,6 +47,8 @@ export {
   type ChipLabelVariant,
   chipLabelStyles,
 } from './ChipLabel';
+export { ChipTag, type ChipTagProps } from './ChipTag';
+export { Combobox, type ComboboxOption, type ComboboxProps } from './Combobox';
 export {
   DatePicker,
   type DatePickerChangeDetails,
@@ -168,6 +172,7 @@ export {
 } from './FileUpload';
 export { Description, FieldError, FieldGroup, Label, Requirements, TextField } from './FormControl';
 export { HamburgerMenuButton } from './HamburgerMenuButton';
+export { HeaderContainer, type HeaderContainerProps } from './HeaderContainer';
 export {
   Heading,
   type HeadingLevel,
@@ -182,6 +187,12 @@ export {
   headingTitleStyles,
   type RuleSize,
 } from './Heading';
+export {
+  HorizontalMenu,
+  type HorizontalMenuItemData,
+  type HorizontalMenuProps,
+} from './HorizontalMenu';
+export { Image, type ImageProps } from './Image';
 export { Input, InputText } from './InputText';
 export {
   LanguageSelector,
@@ -205,6 +216,18 @@ export {
 } from './LanguageSelector';
 export { Link, type LinkProps, linkStyles } from './Link';
 export { Ol, olStyles, Ul, ulStyles } from './List';
+export { MegaMenu, type MegaMenuProps } from './MegaMenu';
+export {
+  MenuList,
+  MenuListButton,
+  type MenuListButtonProps,
+  MenuListItem,
+  type MenuListItemProps,
+  MenuListLink,
+  type MenuListLinkProps,
+  type MenuListProps,
+} from './MenuList';
+export { MenuListBox, MenuListBoxClose, type MenuListBoxProps } from './MenuListBox';
 export {
   NoticeBlock,
   type NoticeBlockProps,
@@ -224,7 +247,14 @@ export {
 export { Pagination } from './Pagination';
 export { ProgressIndicator, type ProgressIndicatorProps } from './ProgressIndicator';
 export { Radio, RadioGroup } from './Radio';
+export {
+  ResourceList,
+  ResourceListItem,
+  type ResourceListItemProps,
+  type ResourceListProps,
+} from './ResourceList';
 export { ScrollToTopButton, scrollToTopButtonStyles } from './ScrollToTopButton';
+export { SearchBox, type SearchBoxProps } from './SearchBox';
 export { Select, SelectField, SelectItem, SelectSection } from './Select';
 export { SeparatedDatePicker, type SeparatedDatePickerProps } from './SeparatedDatePicker';
 export {
@@ -235,6 +265,19 @@ export {
 } from './StepNavigation';
 export { ModeSwitch, type ModeSwitchProps, Switch, type SwitchProps } from './Switch';
 export { Table, Tbody, Td, Th, Thead, Tr, tdStyles, thStyles } from './Table';
+export {
+  TableControl,
+  TableControlPageSize,
+  type TableControlPageSizeProps,
+  type TableControlProps,
+  TableControlSearch,
+  type TableControlSearchProps,
+} from './TableControl';
+export {
+  TableOfContents,
+  type TableOfContentsEntry,
+  type TableOfContentsProps,
+} from './TableOfContents';
 export {
   Tabs,
   TabsList,
