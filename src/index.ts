@@ -160,6 +160,7 @@ export {
   scrollToTopButtonStyles,
   StepNavigation,
   type StepNavigationProps,
+  type StepNavigationStatus,
   type StepNavigationStep,
   Switch,
   type SwitchProps,

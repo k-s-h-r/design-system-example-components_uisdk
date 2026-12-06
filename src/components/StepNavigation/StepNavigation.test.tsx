@@ -43,4 +43,42 @@ describe('StepNavigation', () => {
       expect(within(step).queryByText('（完了）')).toBeNull();
     }
   });
+
+  it('keeps explicit states independent of the current step', () => {
+    render(
+      <StepNavigation
+        currentStep='review'
+        steps={[
+          { id: 'details', label: '入力', status: 'skipped' },
+          { id: 'review', label: '確認', status: 'error' },
+          { id: 'submit', label: '送信', status: 'editing' },
+        ]}
+      />,
+    );
+
+    const [details, review, submit] = screen.getAllByRole('listitem');
+    expect(within(details).getByText('（スキップ）')).toBeTruthy();
+    expect(within(details).queryByText('（完了）')).toBeNull();
+    expect(review.getAttribute('aria-current')).toBe('step');
+    expect(within(review).getByText('エラー')).toBeTruthy();
+    expect(within(submit).getByText('編集中')).toBeTruthy();
+  });
+
+  it('keeps number-only steps named and exposes links for steps with destinations', () => {
+    render(
+      <StepNavigation
+        currentStep='review'
+        steps={[{ id: 'details', href: '#details' }, { id: 'review' }]}
+      />,
+    );
+
+    const [details, review] = screen.getAllByRole('listitem');
+    expect(
+      within(details)
+        .getByRole('link', { name: /ステップ\s*1/ })
+        .getAttribute('href'),
+    ).toBe('#details');
+    expect(within(review).queryByRole('link')).toBeNull();
+    expect(review.textContent).toContain('ステップ2');
+  });
 });

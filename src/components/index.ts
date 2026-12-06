@@ -230,6 +230,7 @@ export { SeparatedDatePicker, type SeparatedDatePickerProps } from './SeparatedD
 export {
   StepNavigation,
   type StepNavigationProps,
+  type StepNavigationStatus,
   type StepNavigationStep,
 } from './StepNavigation';
 export { ModeSwitch, type ModeSwitchProps, Switch, type SwitchProps } from './Switch';
