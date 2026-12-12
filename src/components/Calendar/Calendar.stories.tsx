@@ -50,3 +50,14 @@ export const WithMonthYearNavigation: Story = {
     );
   },
 };
+
+export const RestrictedRange: Story = {
+  render: () => (
+    <CalendarWithMonthYearNavigation
+      aria-label='選択できる期間が限られたカレンダー'
+      defaultValue={parseDate('2025-02-18')}
+      minValue={parseDate('2025-02-10')}
+      maxValue={parseDate('2025-03-04')}
+    />
+  ),
+};

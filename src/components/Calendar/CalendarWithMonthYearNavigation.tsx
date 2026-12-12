@@ -21,7 +21,7 @@ import {
 } from './Calendar';
 
 const calendarWithMonthYearNavigationStyles = tv({
-  base: 'grid w-[23rem] max-w-full',
+  base: 'grid w-[22.5rem] max-w-full',
 });
 
 const calendarWithMonthYearNavigationActionsStyles = tv({
@@ -37,7 +37,7 @@ const calendarWithMonthYearNavigationYearSelectStyles = tv({
 });
 
 const calendarWithMonthYearNavigationNavButtonStyles = tv({
-  base: 'h-10 min-h-10 w-11 min-w-0',
+  base: 'h-10 min-h-10 w-11 min-w-0 p-0 hover:border-3',
 });
 
 const japaneseYear = new Intl.DateTimeFormat('ja-JP-u-ca-japanese', {
@@ -99,7 +99,7 @@ export function CalendarWithMonthYearNavigation({
   const calendar = controller ?? defaultController;
   const navStyles = buttonStyles({
     variant: 'secondary',
-    size: 'md',
+    size: 'sm',
     className: calendarWithMonthYearNavigationNavButtonStyles(),
   });
 
@@ -146,11 +146,11 @@ export function CalendarWithMonthYearNavigation({
                 </CalendarNext>
               </div>
             </CalendarHeader>
-            <CalendarGrid className='mb-0 w-[calc(100%-1.5rem)] border-spacing-2 text-oln-16N-100 text-solid-gray-800 [&_th]:text-solid-gray-700'>
+            <CalendarGrid>
               {(date) => (
                 <CalendarCell
                   date={date}
-                  className='data-today:focus-visible:font-normal data-today:focus-visible:no-underline data-selected:focus-visible:outline-black'
+                  className='data-today:focus-visible:font-normal data-today:focus-visible:no-underline'
                 >
                   {date.day}
                 </CalendarCell>
