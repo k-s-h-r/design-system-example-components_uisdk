@@ -1,11 +1,9 @@
 # デジタル庁デザインシステム UI SDK 版
 
-React 19、Tailwind CSS 4、UI SDK でデジタル庁デザインシステムのコンポーネントを実装するサンプル集です。
-
 - UI SDK の実装に触れる前に `node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md` と `node_modules/@ui-sdk/react/docs/llms.txt` を参照する。primitive を追加する場合は同ディレクトリの `core.md` と `rendering.md` も参照する。
-- スタイルにはデジタル庁デザインシステムのトークンと `src/components/utils.ts` の `tv`、`twMerge` を使う。
+- スタイルにはデジタル庁デザインシステムのトークンを使う。
 - コンポーネント更新時は公開 export と Storybook の使用例を確認する。
-- `npm run lint`、`npm test -- --run`、`npm run build`、`npm run storybook:build` で動作を確認する。
+- 変更後は `npm run check` を実行する。
 
 ## pstack model configuration
 

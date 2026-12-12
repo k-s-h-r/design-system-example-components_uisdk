@@ -5,11 +5,27 @@
     "correctness": "error"
   },
   "rules": {
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "regex": "^(cn|tailwind-merge|tailwind-variants)(/|$)",
+            "allowTypeImports": true,
+            "message": "Use tv or twMerge from src/components/utils.ts to apply the design system merge configuration."
+          }
+        ]
+      }
+    ],
     "jsx-a11y/anchor-is-valid": "off",
     "jsx-a11y/label-has-associated-control": "off",
     "typescript/no-explicit-any": "warn"
   },
   "overrides": [
+    {
+      "files": ["src/components/utils.ts"],
+      "rules": { "no-restricted-imports": "off" }
+    },
     {
       "files": [
         "src/components/Link/Link.tsx",

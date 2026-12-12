@@ -61,10 +61,7 @@ export function ContactForm() {
 ## 確認コマンド
 
 ```sh
-npm run lint
-npm test -- --run
-npm run build
-npm run storybook:build
+npm run check
 ```
 
 ## 参照元

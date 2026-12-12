@@ -5,6 +5,7 @@
   "license": "MIT",
   "scripts": {
     "build": "node ./node_modules/@typescript/native/bin/tsc -p tsconfig.build.json && vite build",
+    "check": "npm run lint && npm test -- --run && npm run build && npm run storybook:build",
     "format": "oxfmt --write src",
     "lint": "oxlint src",
     "lint:fix": "oxlint --fix src && npm run format",
