@@ -4,7 +4,7 @@
 
 ## Storybook を起動する
 
-Node.js 20.19 以上の 20 系、または Node.js 22.12 以上を使ってください。
+Node.js 22.22.2 以降の 22 系、24.15.0 以降の 24 系、または 26.0.0 以降を使ってください。
 
 ```sh
 npm ci
@@ -15,11 +15,11 @@ npm run storybook
 
 ## Storybook を Cloudflare で公開する
 
-`storybook-static/` を Cloudflare Workers Static Assets で配信します。公開コマンドには、`cf` が対応する Node.js が必要です。たとえば Node.js 24.22 以降の 24 系が使えます。
+`storybook-static/` を Cloudflare Workers Static Assets で配信します。
 
 ```sh
 npm ci
-npx --yes cf@1.0.0-rc.6 auth login
+npx --yes cf auth login
 npm run storybook:deploy
 ```
 
