@@ -1,13 +1,16 @@
-import { act, render, renderHook, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
 import { useFileUpload } from './FileUpload';
 import {
   FileUploadArea,
+  FileUploadDropHint,
   FileUploadItems,
   FileUploadLabel,
   FileUploadRoot,
   FileUploadTriggerButton,
 } from './FileUploadRoot';
+
+afterEach(cleanup);
 
 function createFile(name: string, size: number, type: string) {
   return new File([new Uint8Array(size)], name, { type });
@@ -71,35 +74,6 @@ describe('useFileUpload', () => {
     expect(result.current.files[1]?.errors).toEqual(['ファイルサイズが上限を超過しています。']);
   });
 
-  it('keeps only one expanded drop area active', () => {
-    const first = renderHook(() =>
-      useFileUpload({
-        dropAreaExpandable: true,
-        droppable: true,
-      }),
-    );
-    const second = renderHook(() =>
-      useFileUpload({
-        dropAreaExpandable: true,
-        droppable: true,
-      }),
-    );
-
-    act(() => {
-      first.result.current.handleExpandedDropAreaChange(true);
-    });
-
-    expect(first.result.current.isExpandedDropArea).toBe(true);
-    expect(second.result.current.isExpandedDropArea).toBe(false);
-
-    act(() => {
-      second.result.current.handleExpandedDropAreaChange(true);
-    });
-
-    expect(first.result.current.isExpandedDropArea).toBe(false);
-    expect(second.result.current.isExpandedDropArea).toBe(true);
-  });
-
   it('renders compound parts with existing files', () => {
     render(
       <FileUploadRoot
@@ -126,5 +100,61 @@ describe('useFileUpload', () => {
     expect(screen.getByDisplayValue('temp-existing-file').getAttribute('name')).toBe(
       'existing-files',
     );
+  });
+});
+
+describe('FileUpload drop areas', () => {
+  it('accepts a drop only within the normal area', async () => {
+    render(
+      <section>
+        <p>ドロップエリアの外側</p>
+        <FileUploadRoot dropAreaType='normal'>
+          <FileUploadLabel>添付ファイル</FileUploadLabel>
+          <FileUploadArea>
+            <FileUploadTriggerButton>ファイルを選択</FileUploadTriggerButton>
+            <FileUploadDropHint />
+          </FileUploadArea>
+          <FileUploadItems />
+        </FileUploadRoot>
+      </section>,
+    );
+    const file = createFile('添付.pdf', 256, 'application/pdf');
+    const drag = { dataTransfer: { files: [file], types: ['Files'] } };
+
+    fireEvent.drop(screen.getByText('ドロップエリアの外側'), drag);
+    expect(screen.queryByText(file.name)).toBeNull();
+
+    fireEvent.drop(screen.getByText('または、このエリア内にドラッグ＆ドロップ'), drag);
+    expect(await screen.findByText(file.name)).toBeTruthy();
+  });
+
+  it('shows the viewport target during a file drag and accepts a drop outside the field', async () => {
+    render(
+      <form aria-label='添付フォーム'>
+        <p>ドロップエリアの外側</p>
+        <FileUploadRoot accept='.pdf' dropAreaType='full-viewport' inputName='attachment'>
+          <FileUploadLabel>添付ファイル</FileUploadLabel>
+          <FileUploadArea>
+            <FileUploadTriggerButton>ファイルを選択</FileUploadTriggerButton>
+            <FileUploadDropHint />
+          </FileUploadArea>
+          <FileUploadItems />
+        </FileUploadRoot>
+      </form>,
+    );
+    const outside = screen.getByText('ドロップエリアの外側');
+    const file = createFile('添付.pdf', 256, 'application/pdf');
+    const drag = { dataTransfer: { files: [file], types: ['Files'] } };
+
+    fireEvent.dragOver(outside, { dataTransfer: { types: ['text/plain'] } });
+    expect(screen.queryByText('このエリア内にファイルを')).toBeNull();
+
+    fireEvent.dragEnter(outside, drag);
+    fireEvent.dragOver(outside, drag);
+    expect(await screen.findByText('このエリア内にファイルを')).toBeTruthy();
+
+    fireEvent.drop(outside, drag);
+    expect(await screen.findByText(file.name)).toBeTruthy();
+    expect(screen.queryByText('このエリア内にファイルを')).toBeNull();
   });
 });

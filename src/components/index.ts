@@ -6,6 +6,7 @@ export {
   AccordionGroup,
   AccordionSummary,
 } from './Accordion';
+export { Blockquote, type BlockquoteProps } from './Blockquote';
 export { Breadcrumb, BreadcrumbItem, Breadcrumbs, BreadcrumbsLabel } from './Breadcrumb';
 export {
   Button,
@@ -121,12 +122,11 @@ export {
   type FileUploadDescriptionProps,
   FileUploadDropArea,
   type FileUploadDropAreaProps,
+  type FileUploadDropAreaType,
   FileUploadDropHint,
   type FileUploadDropHintProps,
   FileUploadErrorMessages,
   type FileUploadErrorMessagesProps,
-  FileUploadExpandDropAreaToggle,
-  type FileUploadExpandDropAreaToggleProps,
   FileUploadFileInfo,
   type FileUploadFileInfoProps,
   FileUploadFileItem,
@@ -146,8 +146,6 @@ export {
   FileUploadLabel,
   type FileUploadLabelProps,
   type FileUploadMessages,
-  FileUploadOverlay,
-  type FileUploadOverlayProps,
   type FileUploadProps,
   FileUploadRoot,
   type FileUploadRootProps,

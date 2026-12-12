@@ -47,14 +47,10 @@ export {
   type FileUploadDropHintProps,
   FileUploadErrorMessages,
   type FileUploadErrorMessagesProps,
-  FileUploadExpandDropAreaToggle,
-  type FileUploadExpandDropAreaToggleProps,
   FileUploadItems,
   type FileUploadItemsProps,
   FileUploadLabel,
   type FileUploadLabelProps,
-  FileUploadOverlay,
-  type FileUploadOverlayProps,
   FileUploadRoot,
   type FileUploadRootProps,
   FileUploadSelectionSummary,
@@ -69,5 +65,10 @@ export {
   fileUploadRootStyles,
 } from './FileUploadRoot';
 export { fileUploadDefaultMessages } from './messages';
-export type { FileInfo, FileUploadMessages, UseFileUploadOptions } from './types';
+export type {
+  FileInfo,
+  FileUploadDropAreaType,
+  FileUploadMessages,
+  UseFileUploadOptions,
+} from './types';
 export { formatSize, parseSize } from './utils';

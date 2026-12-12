@@ -9,11 +9,10 @@ import {
   FileUploadDescription,
   FileUploadDropHint,
   FileUploadErrorMessages,
-  FileUploadExpandDropAreaToggle,
   FileUploadItems,
   FileUploadLabel,
-  FileUploadOverlay,
   FileUploadRoot,
+  FileUploadSelectionSummary,
   FileUploadTriggerButton,
 } from '@/components/FileUpload';
 import { TextField } from '@/components/FormControl';
@@ -136,30 +135,24 @@ function InquiryForm() {
         </TextField>
 
         <FileUploadRoot
-          droppable
-          dropAreaExpandable
           accept='.pdf,.png'
+          dropAreaType='full-viewport'
           inputName='attachment'
           maxFileSize='5MB'
         >
           <FileUploadLabel bold size='md'>
             添付ファイル
           </FileUploadLabel>
+          <FileUploadDescription>PDF または PNG、5 MB まで</FileUploadDescription>
           <FileUploadArea>
             <FileUploadButtonGroup>
               <FileUploadTriggerButton size='md'>ファイルを選択</FileUploadTriggerButton>
-              <FileUploadDropHint>または、このエリア内にドラッグ＆ドロップ</FileUploadDropHint>
+              <FileUploadDropHint />
             </FileUploadButtonGroup>
-            <FileUploadDescription className='mt-2'>
-              PDF または PNG、5 MB まで
-            </FileUploadDescription>
-            <FileUploadExpandDropAreaToggle>
-              ドラッグ＆ドロップの範囲をこのブラウザウィンドウ全体に広げる
-            </FileUploadExpandDropAreaToggle>
           </FileUploadArea>
+          <FileUploadSelectionSummary />
           <FileUploadErrorMessages />
           <FileUploadItems />
-          <FileUploadOverlay />
         </FileUploadRoot>
 
         <div className='flex flex-wrap gap-3'>

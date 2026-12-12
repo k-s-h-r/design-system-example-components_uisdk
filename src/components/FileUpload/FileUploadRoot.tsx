@@ -12,7 +12,6 @@ import {
   useState,
 } from 'react';
 import { Button, type ButtonProps, buttonStyles } from '../Button';
-import { Checkbox } from '../Checkbox';
 import { Label } from '../FormControl';
 import { tv } from '../utils';
 import {
@@ -28,7 +27,7 @@ import {
   FileUploadViewportOverlayMessage,
   useFileUpload,
 } from './FileUpload';
-import type { FileInfo, UseFileUploadOptions } from './types';
+import type { FileInfo, FileUploadDropAreaType, UseFileUploadOptions } from './types';
 import { formatSize } from './utils';
 
 const fileUploadRootStyles = tv({
@@ -44,11 +43,11 @@ const fileUploadAreaStyles = tv({
 });
 
 const fileUploadButtonGroupStyles = tv({
-  base: 'flex flex-wrap items-center gap-x-4 gap-y-2',
+  base: 'flex flex-col items-start gap-2',
 });
 
 const fileUploadDropHintStyles = tv({
-  base: 'w-0 min-w-[12em] grow',
+  base: 'max-w-full',
 });
 
 const fileUploadErrorMessagesStyles = tv({
@@ -58,14 +57,13 @@ const fileUploadErrorMessagesStyles = tv({
 type FileUploadRootContextValue = ReturnType<typeof useFileUpload> & {
   buttonId: string;
   descriptionId: string;
-  dropAreaExpandable: boolean;
-  droppable: boolean;
+  dropAreaType?: FileUploadDropAreaType;
   errorMessagesId: string;
   hasDescription: boolean;
   hasLabel: boolean;
   labelId: string;
   setHasDescription: (nextValue: boolean) => void;
-  setHasLabel: (nextValue: boolean) => void;
+  setLabelText: (text: string | undefined) => void;
 };
 
 const FileUploadRootContext = createContext<FileUploadRootContextValue | null>(null);
@@ -108,9 +106,10 @@ function defaultRenderFileMeta(file: FileInfo) {
 }
 
 export interface FileUploadRootProps
-  extends Omit<ComponentProps<'div'>, 'children'>,
-    UseFileUploadOptions {
+  extends Omit<ComponentProps<'div'>, 'children'>, UseFileUploadOptions {
   children?: ReactNode;
+  droppable?: boolean;
+  dropAreaType?: FileUploadDropAreaType;
   inputId?: string;
   inputName?: string;
 }
@@ -120,8 +119,8 @@ export function FileUploadRoot(props: FileUploadRootProps) {
     accept,
     children,
     className,
-    dropAreaExpandable = false,
     droppable = false,
+    dropAreaType = droppable ? 'normal' : undefined,
     initialFiles,
     inputId: providedInputId,
     inputName = 'file-upload',
@@ -136,14 +135,12 @@ export function FileUploadRoot(props: FileUploadRootProps) {
   const descriptionId = useId();
   const errorMessagesId = useId();
   const labelId = useId();
-  const [hasLabel, setHasLabel] = useState(false);
+  const [labelText, setLabelText] = useState<string>();
   const [hasDescription, setHasDescription] = useState(false);
   const fileInputRoot = useRef<HTMLDivElement>(null);
   const reportedRejections = useRef(new WeakSet<File>());
   const fileUpload = useFileUpload({
     accept,
-    dropAreaExpandable,
-    droppable,
     initialFiles,
     maxFileSize,
     maxFiles,
@@ -177,20 +174,19 @@ export function FileUploadRoot(props: FileUploadRootProps) {
         ...fileUpload,
         buttonId,
         descriptionId,
-        dropAreaExpandable,
-        droppable,
+        dropAreaType,
         errorMessagesId,
         hasDescription,
-        hasLabel,
+        hasLabel: labelText !== undefined,
         labelId,
         setHasDescription,
-        setHasLabel,
+        setLabelText,
       }}
     >
       <FileUploadSurface
         {...rest}
         className={fileUploadRootStyles({ className })}
-        droppable={droppable}
+        droppable={dropAreaType !== undefined}
         hasError={fileUpload.hasError}
         maxFiles={maxFiles}
       >
@@ -216,13 +212,25 @@ export function FileUploadRoot(props: FileUploadRootProps) {
           }}
           announcement={() => null}
         >
-          <div aria-live='polite' className='sr-only'>
-            {fileUpload.announcerText}
-          </div>
-          <div aria-live='assertive' className='sr-only'>
-            {fileUpload.announcerAssertiveText}
-          </div>
-          {children}
+          {({ dragging }) => (
+            <>
+              <div aria-live='polite' className='sr-only'>
+                {dragging ? fileUpload.messages.announce.dropAvailable : ''}
+              </div>
+              {children}
+              {dropAreaType === 'full-viewport' && dragging && (
+                <FileUploadViewportOverlay aria-hidden='true' className='pointer-events-none'>
+                  <FileUploadViewportOverlayMessage className='flex-col items-center gap-2'>
+                    {labelText && <p>{labelText}</p>}
+                    <p>
+                      <span className='inline-block'>このエリア内にファイルを</span>
+                      <span className='inline-block'>ドラッグ＆ドロップ</span>
+                    </p>
+                  </FileUploadViewportOverlayMessage>
+                </FileUploadViewportOverlay>
+              )}
+            </>
+          )}
         </FileInput>
       </FileUploadSurface>
     </FileUploadRootContext.Provider>
@@ -233,9 +241,14 @@ export interface FileUploadLabelProps extends ComponentProps<typeof Label> {}
 
 export function FileUploadLabel(props: FileUploadLabelProps) {
   const { children, ...rest } = props;
-  const { buttonId, labelId, setHasLabel } = useFileUploadRootContext('FileUploadLabel');
+  const { buttonId, labelId, setLabelText } = useFileUploadRootContext('FileUploadLabel');
 
-  useContextPresenceRegistration(setHasLabel, children);
+  useEffect(() => {
+    if (children == null) return;
+
+    setLabelText(document.getElementById(labelId)?.textContent?.trim() ?? '');
+    return () => setLabelText(undefined);
+  }, [children, labelId, setLabelText]);
 
   return (
     <Label {...rest} htmlFor={buttonId} id={labelId}>
@@ -263,12 +276,16 @@ export interface FileUploadAreaProps extends ComponentProps<'div'> {}
 
 export function FileUploadArea(props: FileUploadAreaProps) {
   const { children, className, ...rest } = props;
-  const context = useFileUploadRootContext('FileUploadArea');
+  const { dropAreaType } = useFileUploadRootContext('FileUploadArea');
 
   const areaClass = fileUploadAreaStyles({ className });
 
-  return context.droppable ? (
-    <FileUploadDropArea {...rest} className={areaClass}>
+  return dropAreaType ? (
+    <FileUploadDropArea
+      {...rest}
+      className={areaClass}
+      target={dropAreaType === 'full-viewport' ? 'document' : undefined}
+    >
       {children}
     </FileUploadDropArea>
   ) : (
@@ -286,11 +303,10 @@ export function FileUploadButtonGroup(props: FileUploadButtonGroupProps) {
   return <div {...rest} className={fileUploadButtonGroupStyles({ className })} />;
 }
 
-export interface FileUploadTriggerButtonProps
-  extends Omit<
-    ButtonProps,
-    'onPress' | 'type' | 'style' | 'children' | 'className' | 'onClick' | 'render'
-  > {
+export interface FileUploadTriggerButtonProps extends Omit<
+  ButtonProps,
+  'onPress' | 'type' | 'style' | 'children' | 'className' | 'onClick' | 'render'
+> {
   children?: ReactNode;
   className?: string;
 }
@@ -331,15 +347,18 @@ export interface FileUploadDropHintProps extends ComponentProps<'p'> {}
 
 export function FileUploadDropHint(props: FileUploadDropHintProps) {
   const { children, className, ...rest } = props;
-  const context = useFileUploadRootContext('FileUploadDropHint');
+  const { dropAreaType } = useFileUploadRootContext('FileUploadDropHint');
 
-  if (!context.droppable) {
+  if (!dropAreaType) {
     return null;
   }
 
   return (
     <p {...rest} className={fileUploadDropHintStyles({ className })}>
-      {children}
+      {children ??
+        (dropAreaType === 'full-viewport'
+          ? 'または、この画面内にドラッグ＆ドロップ'
+          : 'または、このエリア内にドラッグ＆ドロップ')}
     </p>
   );
 }
@@ -386,25 +405,6 @@ export function FileUploadErrorMessages(props: FileUploadErrorMessagesProps) {
         <li key={error}>＊{error}</li>
       ))}
     </ul>
-  );
-}
-
-export interface FileUploadExpandDropAreaToggleProps
-  extends Omit<ComponentProps<typeof Checkbox>, 'isSelected' | 'onChange'> {}
-
-export function FileUploadExpandDropAreaToggle(props: FileUploadExpandDropAreaToggleProps) {
-  const context = useFileUploadRootContext('FileUploadExpandDropAreaToggle');
-
-  if (!context.droppable || !context.dropAreaExpandable) {
-    return null;
-  }
-
-  return (
-    <Checkbox
-      {...props}
-      isSelected={context.isExpandedDropArea}
-      onChange={context.handleExpandedDropAreaChange}
-    />
   );
 }
 
@@ -471,34 +471,6 @@ export function FileUploadItems(props: FileUploadItemsProps) {
         })}
       </FileUploadFileList>
     </div>
-  );
-}
-
-export interface FileUploadOverlayProps extends ComponentProps<typeof FileUploadViewportOverlay> {}
-
-export function FileUploadOverlay(props: FileUploadOverlayProps) {
-  const { children, ...rest } = props;
-  const context = useFileUploadRootContext('FileUploadOverlay');
-
-  if (!context.showViewportOverlay) {
-    return null;
-  }
-
-  return (
-    <FileUploadViewportOverlay
-      {...rest}
-      onDragEnter={context.handleViewportDragEnter}
-      onDragLeave={context.handleViewportDragLeave}
-      onDragOver={context.handleViewportDragOver}
-      onDrop={context.handleViewportDrop}
-    >
-      {children ?? (
-        <FileUploadViewportOverlayMessage>
-          <span className='inline-block'>このエリア内にファイルを</span>
-          <span className='inline-block'>ドラッグ＆ドロップ</span>
-        </FileUploadViewportOverlayMessage>
-      )}
-    </FileUploadViewportOverlay>
   );
 }
 

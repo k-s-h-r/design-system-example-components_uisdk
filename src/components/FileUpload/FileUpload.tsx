@@ -5,9 +5,7 @@ import {
   type ChangeEvent,
   type ComponentProps,
   forwardRef,
-  type DragEvent as ReactDragEvent,
   type ReactElement,
-  type RefObject,
   type SetStateAction,
   useCallback,
   useEffect,
@@ -101,39 +99,8 @@ const fileUploadViewportOverlayMessageStyles = tv({
   ],
 });
 
-const expandedDropAreaState = {
-  activeCallback: null as (() => void) | null,
-};
-
-function registerExpandedDropArea(callback: () => void) {
-  if (expandedDropAreaState.activeCallback && expandedDropAreaState.activeCallback !== callback) {
-    expandedDropAreaState.activeCallback();
-  }
-
-  expandedDropAreaState.activeCallback = callback;
-}
-
-function unregisterExpandedDropArea(callback: () => void) {
-  if (expandedDropAreaState.activeCallback === callback) {
-    expandedDropAreaState.activeCallback = null;
-  }
-}
-
 function createFileId() {
   return `file-${Math.random().toString(36).slice(-8)}`;
-}
-
-function hasFilesDragData(
-  event?:
-    | Pick<ReactDragEvent<HTMLElement>, 'dataTransfer'>
-    | Pick<DragEvent, 'dataTransfer'>
-    | null,
-) {
-  if (!event) {
-    return true;
-  }
-
-  return Array.from(event.dataTransfer?.types ?? []).includes('Files');
 }
 
 function validateFileList(
@@ -188,8 +155,7 @@ function validateFileList(
 }
 
 export interface FileUploadProps
-  extends ComponentProps<'div'>,
-    VariantProps<typeof fileUploadStyles> {
+  extends ComponentProps<'div'>, VariantProps<typeof fileUploadStyles> {
   droppable?: boolean;
   hasError?: boolean;
   maxFiles?: number;
@@ -214,7 +180,7 @@ export function FileUploadSurface(props: FileUploadProps) {
       className={fileUploadStyles({ className })}
       data-droppable={droppable ? 'true' : undefined}
       data-has-error={hasError ? 'true' : undefined}
-      data-multiple={maxFiles > 1 ? 'true' : undefined}
+      data-multiple={maxFiles > 1 ? 'true' : 'false'}
     />
   );
 }
@@ -262,8 +228,9 @@ export function FileUploadTrigger({
 }
 
 export interface FileUploadDropAreaProps
-  extends ComponentProps<'div'>,
-    VariantProps<typeof fileUploadDropAreaStyles> {}
+  extends ComponentProps<'div'>, VariantProps<typeof fileUploadDropAreaStyles> {
+  target?: ComponentProps<typeof FileInputDropzone>['target'];
+}
 
 export function FileUploadDropArea({
   className,
@@ -289,8 +256,7 @@ export function FileUploadDropArea({
 }
 
 export interface FileUploadFileListProps
-  extends ComponentProps<'ul'>,
-    VariantProps<typeof fileUploadFileListStyles> {}
+  extends ComponentProps<'ul'>, VariantProps<typeof fileUploadFileListStyles> {}
 
 export function FileUploadFileList(props: FileUploadFileListProps) {
   const { className, children, ...rest } = props;
@@ -303,8 +269,7 @@ export function FileUploadFileList(props: FileUploadFileListProps) {
 }
 
 export interface FileUploadFileItemProps
-  extends ComponentProps<'li'>,
-    VariantProps<typeof fileUploadFileItemStyles> {
+  extends ComponentProps<'li'>, VariantProps<typeof fileUploadFileItemStyles> {
   hasError?: boolean;
 }
 
@@ -321,8 +286,7 @@ export function FileUploadFileItem(props: FileUploadFileItemProps) {
 }
 
 export interface FileUploadFileMarkerProps
-  extends ComponentProps<'div'>,
-    VariantProps<typeof fileUploadFileMarkerStyles> {}
+  extends ComponentProps<'div'>, VariantProps<typeof fileUploadFileMarkerStyles> {}
 
 export function FileUploadFileMarker(props: FileUploadFileMarkerProps) {
   const { className, ...rest } = props;
@@ -331,8 +295,7 @@ export function FileUploadFileMarker(props: FileUploadFileMarkerProps) {
 }
 
 export interface FileUploadFileInfoProps
-  extends ComponentProps<'div'>,
-    VariantProps<typeof fileUploadFileInfoStyles> {}
+  extends ComponentProps<'div'>, VariantProps<typeof fileUploadFileInfoStyles> {}
 
 export function FileUploadFileInfo(props: FileUploadFileInfoProps) {
   const { className, ...rest } = props;
@@ -341,8 +304,7 @@ export function FileUploadFileInfo(props: FileUploadFileInfoProps) {
 }
 
 export interface FileUploadFileNameProps
-  extends ComponentProps<'span'>,
-    VariantProps<typeof fileUploadFileNameStyles> {}
+  extends ComponentProps<'span'>, VariantProps<typeof fileUploadFileNameStyles> {}
 
 export function FileUploadFileName(props: FileUploadFileNameProps) {
   const { className, ...rest } = props;
@@ -351,8 +313,7 @@ export function FileUploadFileName(props: FileUploadFileNameProps) {
 }
 
 export interface FileUploadFileMetaProps
-  extends ComponentProps<'span'>,
-    VariantProps<typeof fileUploadFileMetaStyles> {}
+  extends ComponentProps<'span'>, VariantProps<typeof fileUploadFileMetaStyles> {}
 
 export function FileUploadFileMeta(props: FileUploadFileMetaProps) {
   const { className, ...rest } = props;
@@ -361,8 +322,7 @@ export function FileUploadFileMeta(props: FileUploadFileMetaProps) {
 }
 
 export interface FileUploadViewportOverlayProps
-  extends ComponentProps<'div'>,
-    VariantProps<typeof fileUploadViewportOverlayStyles> {}
+  extends ComponentProps<'div'>, VariantProps<typeof fileUploadViewportOverlayStyles> {}
 
 export function FileUploadViewportOverlay(props: FileUploadViewportOverlayProps) {
   const { children, className, ...rest } = props;
@@ -380,8 +340,7 @@ export function FileUploadViewportOverlay(props: FileUploadViewportOverlayProps)
 }
 
 export interface FileUploadViewportOverlayMessageProps
-  extends ComponentProps<'div'>,
-    VariantProps<typeof fileUploadViewportOverlayMessageStyles> {}
+  extends ComponentProps<'div'>, VariantProps<typeof fileUploadViewportOverlayMessageStyles> {}
 
 export function FileUploadViewportOverlayMessage(props: FileUploadViewportOverlayMessageProps) {
   const { className, ...rest } = props;
@@ -389,7 +348,7 @@ export function FileUploadViewportOverlayMessage(props: FileUploadViewportOverla
   return <div {...rest} className={fileUploadViewportOverlayMessageStyles({ className })} />;
 }
 
-function useValidatedFilesState(options: UseFileUploadOptions = {}) {
+export function useFileUpload(options: UseFileUploadOptions = {}) {
   const {
     accept = '',
     initialFiles = [],
@@ -512,6 +471,14 @@ function useValidatedFilesState(options: UseFileUploadOptions = {}) {
     [addFiles],
   );
 
+  const onDropFiles = useCallback(
+    (droppedFiles: File[]) => {
+      if (droppedFiles.length > 0) addFiles(droppedFiles);
+      selectButtonRef.current?.focus();
+    },
+    [addFiles],
+  );
+
   return {
     addFiles,
     errors,
@@ -524,339 +491,13 @@ function useValidatedFilesState(options: UseFileUploadOptions = {}) {
     maxFileSizeBytes,
     maxTotalSizeBytes,
     messages,
+    onDropFiles,
     removeFile,
     selectButtonRef,
     selectionSummarySuffix,
     setErrors: setErrorsState,
     setFiles,
     totalSize,
-    validateFiles,
-  };
-}
-
-function useFileDropState(options: {
-  dropAreaExpandable?: boolean;
-  droppable?: boolean;
-  focusTargetRef?: RefObject<HTMLElement | null>;
-  messages?: FileUploadMessages;
-  onFilesAdded: (files: File[]) => void;
-}) {
-  const {
-    dropAreaExpandable = false,
-    droppable = false,
-    focusTargetRef,
-    messages: customMessages,
-    onFilesAdded,
-  } = options;
-  const messages = customMessages ?? fileUploadDefaultMessages;
-  const [isDragOver, setIsDragOver] = useState(false);
-  const [isExpandedDropArea, setIsExpandedDropArea] = useState(false);
-  const [showViewportOverlay, setShowViewportOverlay] = useState(false);
-  const [announcerText, setAnnouncerText] = useState('');
-  const [announcerAssertiveText, setAnnouncerAssertiveText] = useState('');
-  const dragCounterRef = useRef(0);
-  const announcerTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const dragOverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const dropAnnounceIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const collapseCallbackRef = useRef(() => setIsExpandedDropArea(false));
-
-  const announceText = useCallback((text: string, assertive = false) => {
-    const setText = assertive ? setAnnouncerAssertiveText : setAnnouncerText;
-
-    if (announcerTimerRef.current) {
-      clearTimeout(announcerTimerRef.current);
-    }
-
-    setText('');
-    announcerTimerRef.current = setTimeout(() => {
-      setText(text);
-      announcerTimerRef.current = setTimeout(() => {
-        setText('');
-      }, 1000);
-    }, 100);
-  }, []);
-
-  const stopDropAnnounce = useCallback(() => {
-    if (dropAnnounceIntervalRef.current) {
-      clearInterval(dropAnnounceIntervalRef.current);
-      dropAnnounceIntervalRef.current = null;
-    }
-  }, []);
-
-  const startDropAnnounce = useCallback(() => {
-    stopDropAnnounce();
-    announceText(messages.announce.dropAvailable, true);
-    dropAnnounceIntervalRef.current = setInterval(() => {
-      announceText(messages.announce.dropAvailable);
-    }, 3000);
-  }, [announceText, messages.announce.dropAvailable, stopDropAnnounce]);
-
-  const handleExpandedDropAreaChange = useCallback((checked: boolean) => {
-    setIsExpandedDropArea(checked);
-
-    if (checked) {
-      registerExpandedDropArea(collapseCallbackRef.current);
-    } else {
-      unregisterExpandedDropArea(collapseCallbackRef.current);
-    }
-  }, []);
-
-  const handleDragEnter = useCallback(
-    (
-      event?:
-        | Pick<ReactDragEvent<HTMLElement>, 'dataTransfer'>
-        | Pick<DragEvent, 'dataTransfer'>
-        | null,
-    ) => {
-      if (!hasFilesDragData(event)) {
-        return;
-      }
-
-      dragCounterRef.current += 1;
-      if (dragCounterRef.current === 1) {
-        setIsDragOver(true);
-        startDropAnnounce();
-      }
-    },
-    [startDropAnnounce],
-  );
-
-  const handleDragOver = useCallback(
-    (
-      event:
-        | Pick<ReactDragEvent<HTMLElement>, 'dataTransfer' | 'preventDefault'>
-        | Pick<DragEvent, 'dataTransfer' | 'preventDefault' | 'stopPropagation'>,
-    ) => {
-      event.preventDefault();
-      if ('stopPropagation' in event) {
-        event.stopPropagation?.();
-      }
-      if (event.dataTransfer) {
-        event.dataTransfer.dropEffect = 'copy';
-      }
-    },
-    [],
-  );
-
-  const handleDragLeave = useCallback(
-    (
-      event?:
-        | Pick<ReactDragEvent<HTMLElement>, 'dataTransfer'>
-        | Pick<DragEvent, 'dataTransfer'>
-        | null,
-    ) => {
-      if (!hasFilesDragData(event)) {
-        return;
-      }
-
-      dragCounterRef.current = Math.max(dragCounterRef.current - 1, 0);
-      if (dragCounterRef.current === 0) {
-        setIsDragOver(false);
-        stopDropAnnounce();
-        announceText(messages.announce.dropUnavailable, true);
-      }
-    },
-    [announceText, messages.announce.dropUnavailable, stopDropAnnounce],
-  );
-
-  const onDropFiles = useCallback(
-    (droppedFiles: File[]) => {
-      dragCounterRef.current = 0;
-      setIsDragOver(false);
-      stopDropAnnounce();
-      if (droppedFiles.length > 0) onFilesAdded(droppedFiles);
-      focusTargetRef?.current?.focus();
-    },
-    [focusTargetRef, onFilesAdded, stopDropAnnounce],
-  );
-
-  const handleDrop = useCallback(
-    (event: ReactDragEvent<HTMLElement>) => {
-      event.preventDefault();
-      event.stopPropagation();
-      onDropFiles(Array.from(event.dataTransfer?.files ?? []));
-    },
-    [onDropFiles],
-  );
-
-  const handleViewportDragEnter = useCallback(
-    (
-      event?:
-        | Pick<ReactDragEvent<HTMLElement>, 'dataTransfer'>
-        | Pick<DragEvent, 'dataTransfer'>
-        | null,
-    ) => {
-      if (!hasFilesDragData(event)) {
-        return;
-      }
-
-      dragCounterRef.current += 1;
-      if (dragCounterRef.current === 1) {
-        startDropAnnounce();
-      }
-    },
-    [startDropAnnounce],
-  );
-
-  const handleViewportDragOver = useCallback(
-    (event: Pick<DragEvent, 'dataTransfer' | 'preventDefault' | 'stopPropagation'>) => {
-      event.preventDefault();
-      event.stopPropagation?.();
-      if (event.dataTransfer) {
-        event.dataTransfer.dropEffect = 'copy';
-      }
-
-      if (dragOverTimerRef.current) {
-        clearTimeout(dragOverTimerRef.current);
-      }
-
-      dragOverTimerRef.current = setTimeout(() => {
-        setShowViewportOverlay(false);
-        dragCounterRef.current = 0;
-      }, 300);
-    },
-    [],
-  );
-
-  const handleViewportDragLeave = useCallback(
-    (
-      event?:
-        | Pick<ReactDragEvent<HTMLElement>, 'dataTransfer'>
-        | Pick<DragEvent, 'dataTransfer'>
-        | null,
-    ) => {
-      if (!hasFilesDragData(event)) {
-        return;
-      }
-
-      dragCounterRef.current = Math.max(dragCounterRef.current - 1, 0);
-      if (dragCounterRef.current === 0) {
-        setShowViewportOverlay(false);
-        stopDropAnnounce();
-        announceText(messages.announce.dropUnavailable, true);
-      }
-    },
-    [announceText, messages.announce.dropUnavailable, stopDropAnnounce],
-  );
-
-  const handleViewportDrop = useCallback(
-    async (event: Pick<DragEvent, 'dataTransfer' | 'preventDefault' | 'stopPropagation'>) => {
-      event.preventDefault();
-      event.stopPropagation?.();
-      dragCounterRef.current = 0;
-      setShowViewportOverlay(false);
-      stopDropAnnounce();
-
-      const droppedFiles = Array.from(event.dataTransfer?.files ?? []);
-      if (droppedFiles.length > 0) {
-        onFilesAdded(droppedFiles);
-      }
-
-      focusTargetRef?.current?.focus();
-    },
-    [focusTargetRef, onFilesAdded, stopDropAnnounce],
-  );
-
-  useEffect(() => {
-    if (!droppable || !dropAreaExpandable) {
-      return;
-    }
-
-    const handleDocumentDragOver = (event: DragEvent) => {
-      if (!isExpandedDropArea || !hasFilesDragData(event)) {
-        return;
-      }
-
-      event.preventDefault();
-      setShowViewportOverlay(true);
-    };
-
-    document.documentElement.addEventListener('dragover', handleDocumentDragOver);
-
-    return () => {
-      document.documentElement.removeEventListener('dragover', handleDocumentDragOver);
-    };
-  }, [dropAreaExpandable, droppable, isExpandedDropArea]);
-
-  useEffect(() => {
-    return () => {
-      if (announcerTimerRef.current) {
-        clearTimeout(announcerTimerRef.current);
-      }
-
-      if (dragOverTimerRef.current) {
-        clearTimeout(dragOverTimerRef.current);
-      }
-
-      stopDropAnnounce();
-      unregisterExpandedDropArea(collapseCallbackRef.current);
-    };
-  }, [stopDropAnnounce]);
-
-  return {
-    announcerAssertiveText,
-    announcerText,
-    handleDragEnter,
-    handleDragLeave,
-    handleDragOver,
-    handleDrop,
-    onDropFiles,
-    handleExpandedDropAreaChange,
-    handleViewportDragEnter,
-    handleViewportDragLeave,
-    handleViewportDragOver,
-    handleViewportDrop,
-    isDragOver,
-    isExpandedDropArea,
-    showViewportOverlay,
-  };
-}
-
-export function useFileUpload(options: UseFileUploadOptions = {}) {
-  const { dropAreaExpandable = false, droppable = false, messages } = options;
-  const fileState = useValidatedFilesState(options);
-  const fileDrop = useFileDropState({
-    dropAreaExpandable,
-    droppable,
-    focusTargetRef: fileState.selectButtonRef,
-    messages,
-    onFilesAdded: fileState.addFiles,
-  });
-
-  return {
-    addFiles: fileState.addFiles,
-    announcerAssertiveText: fileDrop.announcerAssertiveText,
-    announcerText: fileDrop.announcerText,
-    errors: fileState.errors,
-    files: fileState.files,
-    handleDragEnter: fileDrop.handleDragEnter,
-    handleDragLeave: fileDrop.handleDragLeave,
-    handleDragOver: fileDrop.handleDragOver,
-    handleDrop: fileDrop.handleDrop,
-    onDropFiles: fileDrop.onDropFiles,
-    handleExpandedDropAreaChange: fileDrop.handleExpandedDropAreaChange,
-    handleInputChange: fileState.handleInputChange,
-    handleSelectButtonClick: fileState.handleSelectButtonClick,
-    handleViewportDragEnter: fileDrop.handleViewportDragEnter,
-    handleViewportDragLeave: fileDrop.handleViewportDragLeave,
-    handleViewportDragOver: fileDrop.handleViewportDragOver,
-    handleViewportDrop: fileDrop.handleViewportDrop,
-    hasError: fileState.hasError,
-    inputRef: fileState.inputRef,
-    isDragOver: fileDrop.isDragOver,
-    isExpandedDropArea: fileDrop.isExpandedDropArea,
-    isMultiple: fileState.isMultiple,
-    maxFileSizeBytes: fileState.maxFileSizeBytes,
-    maxTotalSizeBytes: fileState.maxTotalSizeBytes,
-    messages: fileState.messages,
-    removeFile: fileState.removeFile,
-    selectButtonRef: fileState.selectButtonRef,
-    selectionSummarySuffix: fileState.selectionSummarySuffix,
-    setErrors: fileState.setErrors,
-    setFiles: fileState.setFiles,
-    showViewportOverlay: fileDrop.showViewportOverlay,
-    totalSize: fileState.totalSize,
-    validateFiles: fileState.validateFiles,
   };
 }
 

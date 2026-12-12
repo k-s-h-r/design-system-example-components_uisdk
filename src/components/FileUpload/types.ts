@@ -21,13 +21,13 @@ export type FileUploadMessages = {
   };
 };
 
+export type FileUploadDropAreaType = 'normal' | 'full-viewport';
+
 export type UseFileUploadOptions = {
   maxFiles?: number;
   maxFileSize?: string;
   maxTotalSize?: string;
   accept?: string;
-  droppable?: boolean;
-  dropAreaExpandable?: boolean;
   initialFiles?: FileInfo[];
   messages?: FileUploadMessages;
 };
