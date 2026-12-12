@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@/components/Button';
-import { DatePicker } from '@/components/DatePicker';
+import { DatePicker, type DatePickerProps } from '@/components/DatePicker';
 
 const meta = {
   title: 'Component/DatePicker',
@@ -10,6 +10,45 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+type PlaygroundArgs = Pick<
+  DatePickerProps,
+  'size' | 'required' | 'disabled' | 'readOnly' | 'isInvalid' | 'withCalendar'
+> & { label: string };
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    label: '希望日',
+    size: 'lg',
+    required: false,
+    disabled: false,
+    readOnly: false,
+    isInvalid: false,
+    withCalendar: true,
+  },
+  argTypes: {
+    label: { control: 'text' },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    required: { control: 'boolean' },
+    disabled: { control: 'boolean' },
+    readOnly: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    withCalendar: { control: 'boolean' },
+  },
+  parameters: {
+    controls: {
+      include: ['label', 'size', 'required', 'disabled', 'readOnly', 'isInvalid', 'withCalendar'],
+    },
+  },
+  render: (args) => (
+    <DatePicker
+      {...args}
+      defaultValue='2026-04-01'
+      errorMessage='日付を確認してください。'
+      name='date'
+    />
+  ),
+};
 
 export const Basic: Story = {
   render: () => (

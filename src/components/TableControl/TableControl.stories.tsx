@@ -43,7 +43,19 @@ const columns: DataTableColumn<Application>[] = [
   },
 ];
 
-function ApplicationsTable() {
+type PlaygroundArgs = {
+  searchLabel: string;
+  showDownload: boolean;
+  showPageSize: boolean;
+  showResultCount: boolean;
+};
+
+function ApplicationsTable({
+  searchLabel = '申請番号・申請種別・ステータス',
+  showDownload = true,
+  showPageSize = true,
+  showResultCount = true,
+}: Partial<PlaygroundArgs>) {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
@@ -67,28 +79,30 @@ function ApplicationsTable() {
     <div className='grid gap-4'>
       <TableControl
         actions={
-          <Button
-            render={
-              <a
-                aria-label='CSVダウンロード'
-                download='applications.csv'
-                href={`data:text/csv;charset=utf-8,${encodeURIComponent(`\uFEFF${csv}`)}`}
-              />
-            }
-            variant='secondary'
-          >
-            CSVダウンロード
-          </Button>
+          showDownload ? (
+            <Button
+              render={
+                <a
+                  aria-label='CSVダウンロード'
+                  download='applications.csv'
+                  href={`data:text/csv;charset=utf-8,${encodeURIComponent(`\uFEFF${csv}`)}`}
+                />
+              }
+              variant='secondary'
+            >
+              CSVダウンロード
+            </Button>
+          ) : undefined
         }
       >
         <TableControlSearch
           aria-label='申請一覧を検索'
-          label='申請番号・申請種別・ステータス'
+          label={searchLabel}
           onSearch={(value) => {
             setQuery(value);
             setPage(1);
           }}
-          resultCount={results.length}
+          resultCount={showResultCount ? results.length : undefined}
         />
       </TableControl>
       <DataTable
@@ -107,14 +121,16 @@ function ApplicationsTable() {
       />
       <TableControl
         actions={
-          <TableControlPageSize
-            onValueChange={(size) => {
-              setPageSize(size);
-              setPage(1);
-            }}
-            options={[10, 50, 100]}
-            value={pageSize}
-          />
+          showPageSize ? (
+            <TableControlPageSize
+              onValueChange={(size) => {
+                setPageSize(size);
+                setPage(1);
+              }}
+              options={[10, 50, 100]}
+              value={pageSize}
+            />
+          ) : undefined
         }
       >
         <PageNavigation
@@ -127,6 +143,25 @@ function ApplicationsTable() {
     </div>
   );
 }
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    searchLabel: '申請番号・申請種別・ステータス',
+    showDownload: true,
+    showPageSize: true,
+    showResultCount: true,
+  },
+  argTypes: {
+    searchLabel: { control: 'text' },
+    showDownload: { control: 'boolean' },
+    showPageSize: { control: 'boolean' },
+    showResultCount: { control: 'boolean' },
+  },
+  parameters: {
+    controls: { include: ['searchLabel', 'showDownload', 'showPageSize', 'showResultCount'] },
+  },
+  render: (args) => <ApplicationsTable {...args} />,
+};
 
 export const Applications: Story = {
   name: '申請一覧の検索・並べ替え・ページ移動',

@@ -19,6 +19,35 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+type PlaygroundArgs = {
+  defaultValue: string;
+  weekStartsOn: 0 | 1;
+  isDisabled: boolean;
+  isReadOnly: boolean;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    defaultValue: '2026-04-01',
+    weekStartsOn: 0,
+    isDisabled: false,
+    isReadOnly: false,
+  },
+  argTypes: {
+    defaultValue: { control: 'select', options: ['2026-04-01', '2026-05-01', '2026-06-01'] },
+    weekStartsOn: {
+      control: { type: 'inline-radio', labels: { 0: '日曜日', 1: '月曜日' } },
+      options: [0, 1],
+    },
+    isDisabled: { control: 'boolean' },
+    isReadOnly: { control: 'boolean' },
+  },
+  parameters: {
+    controls: { include: ['defaultValue', 'weekStartsOn', 'isDisabled', 'isReadOnly'] },
+  },
+  render: (args) => <CalendarWithMonthYearNavigation key={args.defaultValue} {...args} />,
+};
+
 export const Basic: Story = {
   args: {
     'aria-label': '日付を選択',

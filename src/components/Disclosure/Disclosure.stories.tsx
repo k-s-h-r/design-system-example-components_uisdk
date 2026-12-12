@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { useArgs } from 'storybook/preview-api';
 import {
   Disclosure,
   DisclosureBackLink,
@@ -15,6 +16,36 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+type PlaygroundArgs = {
+  isDisabled: boolean;
+  isExpanded: boolean;
+  summary: string;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { isDisabled: false, isExpanded: false, summary: '開示情報とは何ですか？' },
+  argTypes: {
+    isDisabled: { control: 'boolean' },
+    isExpanded: { control: 'boolean' },
+    summary: { control: 'text' },
+  },
+  parameters: { controls: { include: ['isExpanded', 'isDisabled', 'summary'] } },
+  render: ({ isDisabled, isExpanded, summary }) => {
+    const [, updateArgs] = useArgs<PlaygroundArgs>();
+
+    return (
+      <Disclosure
+        isDisabled={isDisabled}
+        isExpanded={isExpanded}
+        onExpandedChange={(expanded) => updateArgs({ isExpanded: expanded })}
+      >
+        <DisclosureSummary>{summary}</DisclosureSummary>
+        <DisclosurePanel className='pt-4'>必要に応じて展開して読む補足情報です。</DisclosurePanel>
+      </Disclosure>
+    );
+  },
+};
 
 export const Example: Story = {
   render: () => {

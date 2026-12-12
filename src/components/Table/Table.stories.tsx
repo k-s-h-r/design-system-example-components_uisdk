@@ -10,6 +10,56 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+type PlaygroundArgs = {
+  density: 'standard' | 'condensed';
+  gridLines: 'rows' | 'rows-and-columns';
+  rowHeaders: boolean;
+  striped: boolean;
+};
+
+const libraryHours = [
+  { day: '火曜日から金曜日', hours: '9:00〜19:00' },
+  { day: '土曜日・日曜日', hours: '9:00〜17:00' },
+  { day: '月曜日', hours: '休館' },
+];
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { density: 'standard', gridLines: 'rows', rowHeaders: false, striped: false },
+  argTypes: {
+    density: { control: 'radio', options: ['standard', 'condensed'] },
+    gridLines: { control: 'radio', options: ['rows', 'rows-and-columns'] },
+    rowHeaders: { control: 'boolean' },
+    striped: { control: 'boolean' },
+  },
+  parameters: { controls: { include: ['density', 'gridLines', 'rowHeaders', 'striped'] } },
+  render: ({ density, gridLines, rowHeaders, striped }) => (
+    <Table
+      className={[
+        density === 'condensed' && '[&_:is(th,td)]:py-2!',
+        gridLines === 'rows-and-columns' && '[&_:is(th,td)]:border',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
+      <caption className='p-4 font-bold'>中央図書館の開館時間</caption>
+      <Thead className='bg-solid-gray-50'>
+        <Tr>
+          <Th scope='col'>曜日</Th>
+          <Th scope='col'>開館時間</Th>
+        </Tr>
+      </Thead>
+      <Tbody>
+        {libraryHours.map(({ day, hours }) => (
+          <Tr className={striped ? 'even:bg-solid-gray-50' : undefined} key={day}>
+            {rowHeaders ? <Th scope='row'>{day}</Th> : <Td>{day}</Td>}
+            <Td>{hours}</Td>
+          </Tr>
+        ))}
+      </Tbody>
+    </Table>
+  ),
+};
+
 export const FirstRowAsHeaderCell: Story = {
   render: () => {
     return (

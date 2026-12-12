@@ -1,6 +1,7 @@
-import type { Meta } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from '@/components/Button';
 import { Select, SelectField, SelectItem, SelectSection } from '@/components/Select';
+import type { SelectProps } from './Select';
 
 const meta = {
   title: 'Component/Select',
@@ -12,6 +13,48 @@ const meta = {
 } satisfies Meta<typeof Select>;
 
 export default meta;
+
+const flavors = {
+  chocolate: 'チョコレート',
+  strawberry: 'ストロベリー',
+  vanilla: 'バニラ',
+};
+
+type PlaygroundArgs = Pick<SelectProps, 'blockSize' | 'disabled' | 'isError'> & {
+  defaultValue: keyof typeof flavors;
+  label: string;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    label: 'アイスクリームの味',
+    defaultValue: 'vanilla',
+    blockSize: 'lg',
+    disabled: false,
+    isError: false,
+  },
+  argTypes: {
+    label: { control: 'text' },
+    defaultValue: { control: { type: 'select', labels: flavors }, options: Object.keys(flavors) },
+    blockSize: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    disabled: { control: 'boolean' },
+    isError: { control: 'boolean' },
+  },
+  parameters: {
+    controls: { include: ['label', 'defaultValue', 'blockSize', 'disabled', 'isError'] },
+  },
+  render: ({ label, ...args }) => (
+    <SelectField label={label}>
+      <Select key={args.defaultValue} {...args}>
+        {Object.entries(flavors).map(([value, text]) => (
+          <SelectItem key={value} value={value}>
+            {text}
+          </SelectItem>
+        ))}
+      </Select>
+    </SelectField>
+  ),
+};
 
 export const Example = (args) => (
   <SelectField description='好みのフレーバーを選択してください。' label='Ice cream flavor'>

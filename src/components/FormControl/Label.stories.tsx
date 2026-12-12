@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Label } from '@/components/FormControl';
+import { InputText } from '@/components/InputText';
+import type { LabelProps } from './Label';
 
 const labelPatterns = [
   { children: 'ラベル', size: 'sm' as const, bold: false, isDisabled: false },
@@ -33,6 +35,24 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+type PlaygroundArgs = Pick<LabelProps, 'size' | 'bold'> & { children: string };
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { children: '氏名', size: 'sm', bold: false },
+  argTypes: {
+    children: { control: 'text' },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    bold: { control: 'boolean' },
+  },
+  parameters: { controls: { include: ['children', 'size', 'bold'] } },
+  render: ({ children, ...args }) => (
+    <Label {...args} className='grid w-fit gap-2'>
+      {children}
+      <InputText />
+    </Label>
+  ),
+};
 
 export const Example: Story = {
   render: () => (

@@ -76,5 +76,36 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+type MenuSection = 'dads' | 'guides' | 'components';
+
+type PlaygroundArgs = {
+  initiallyOpen: 'none' | Exclude<MenuSection, 'dads'>;
+  currentSection: 'none' | MenuSection;
+  panelAlign: 'start' | 'end';
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { initiallyOpen: 'none', currentSection: 'dads', panelAlign: 'start' },
+  argTypes: {
+    initiallyOpen: { control: 'select', options: ['none', 'guides', 'components'] },
+    currentSection: { control: 'select', options: ['none', 'dads', 'guides', 'components'] },
+    panelAlign: { control: 'radio', options: ['start', 'end'] },
+  },
+  parameters: { controls: { include: ['initiallyOpen', 'currentSection', 'panelAlign'] } },
+  render: ({ initiallyOpen, currentSection, panelAlign }) => (
+    <div className='min-h-48'>
+      <HorizontalMenu
+        key={initiallyOpen}
+        defaultValue={initiallyOpen === 'none' ? undefined : initiallyOpen}
+        items={items.map((item) =>
+          item.kind === 'link'
+            ? { ...item, current: item.id === currentSection }
+            : { ...item, currentSection: item.id === currentSection, align: panelAlign },
+        )}
+      />
+    </div>
+  ),
+};
+
 export const Example: Story = {};
 export const PanelOpen: Story = { args: { defaultValue: 'guides' } };

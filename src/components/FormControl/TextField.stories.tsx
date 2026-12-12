@@ -1,8 +1,9 @@
-import type { Meta } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from '@/components/Button';
 import { TextField } from '@/components/FormControl';
 import { InputText } from '@/components/InputText';
 import { TextArea } from '@/components/TextArea';
+import type { TextFieldProps } from './TextField';
 
 const meta = {
   title: 'Component/FormControl/TextField',
@@ -28,6 +29,54 @@ UI SDK の Field で入力欄とラベル、補足、エラーメッセージを
 } satisfies Meta<typeof TextField>;
 
 export default meta;
+
+type PlaygroundArgs = Pick<
+  TextFieldProps,
+  'isRequired' | 'isInvalid' | 'isDisabled' | 'isReadOnly'
+> & {
+  label: string;
+  description: string;
+  control: 'input' | 'textarea';
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    label: 'お問い合わせ内容',
+    description: 'お問い合わせの詳細を入力してください。',
+    control: 'input',
+    isRequired: false,
+    isInvalid: false,
+    isDisabled: false,
+    isReadOnly: false,
+  },
+  argTypes: {
+    label: { control: 'text' },
+    description: { control: 'text' },
+    control: { control: 'inline-radio', options: ['input', 'textarea'] },
+    isRequired: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isDisabled: { control: 'boolean' },
+    isReadOnly: { control: 'boolean' },
+  },
+  parameters: {
+    controls: {
+      include: [
+        'label',
+        'description',
+        'control',
+        'isRequired',
+        'isInvalid',
+        'isDisabled',
+        'isReadOnly',
+      ],
+    },
+  },
+  render: ({ control, ...args }) => (
+    <TextField {...args} errorMessage='入力内容を確認してください。'>
+      {control === 'input' ? <InputText /> : <TextArea />}
+    </TextField>
+  ),
+};
 
 export const Example = (args) => (
   <div className='flex flex-col gap-8'>

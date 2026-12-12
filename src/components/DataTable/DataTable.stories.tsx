@@ -4,7 +4,12 @@ import { useState } from 'react';
 import { Button } from '../Button';
 import { ChipLabel } from '../ChipLabel';
 import { Select, SelectItem } from '../Select';
-import { DataTable, type DataTableColumn, type DataTableSortState } from './DataTable';
+import {
+  DataTable,
+  type DataTableColumn,
+  type DataTableProps,
+  type DataTableSortState,
+} from './DataTable';
 
 type Application = {
   id: string;
@@ -83,22 +88,29 @@ function ReceivedAtActions({ setSort }: { setSort: (value: DataTableSortState | 
   );
 }
 
+type PlaygroundArgs = Pick<DataTableProps<Application>, 'density'> & {
+  hasRows: boolean;
+  selectable: boolean;
+  sortable: boolean;
+};
+
 function ApplicationsTable({
   density,
   columnActions = false,
-}: {
-  density?: 'default' | 'dense';
-  columnActions?: boolean;
-}) {
+  hasRows = true,
+  selectable = true,
+  sortable = true,
+}: Partial<PlaygroundArgs> & { columnActions?: boolean }) {
   const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(() => new Set());
   const [sort, setSort] = useState<DataTableSortState | null>(null);
-  const ordered = sort
-    ? applications.toSorted((a, b) => {
-        const key = sort.columnId === 'receivedAt' ? 'receivedAt' : 'id';
-        const comparison = a[key].localeCompare(b[key]);
-        return sort.direction === 'ascending' ? comparison : -comparison;
-      })
-    : applications;
+  const ordered =
+    sort && sortable
+      ? applications.toSorted((a, b) => {
+          const key = sort.columnId === 'receivedAt' ? 'receivedAt' : 'id';
+          const comparison = a[key].localeCompare(b[key]);
+          return sort.direction === 'ascending' ? comparison : -comparison;
+        })
+      : applications;
   const displayedColumns = columnActions
     ? columns.map((column) =>
         column.id === 'receivedAt'
@@ -114,15 +126,21 @@ function ApplicationsTable({
         columns={displayedColumns}
         density={density}
         getRowId={(row) => row.id}
-        rows={ordered}
-        selection={{
-          selectedIds,
-          onChange: setSelectedIds,
-          getRowLabel: (row) => row.id,
-        }}
-        sort={{ value: sort, onChange: setSort }}
+        rows={hasRows ? ordered : []}
+        selection={
+          selectable
+            ? {
+                selectedIds,
+                onChange: setSelectedIds,
+                getRowLabel: (row) => row.id,
+              }
+            : undefined
+        }
+        sort={sortable ? { value: sort, onChange: setSort } : undefined}
       />
-      <output className='mt-3 block'>{selectedIds.size}件を選択中</output>
+      {selectable && hasRows && (
+        <output className='mt-3 block'>{selectedIds.size}件を選択中</output>
+      )}
     </>
   );
 }
@@ -180,6 +198,18 @@ const meta = {
 
 export default meta;
 type Story = StoryObj;
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { density: 'default', hasRows: true, selectable: true, sortable: true },
+  argTypes: {
+    density: { control: 'radio', options: ['default', 'dense'] },
+    hasRows: { control: 'boolean' },
+    selectable: { control: 'boolean' },
+    sortable: { control: 'boolean' },
+  },
+  parameters: { controls: { include: ['density', 'hasRows', 'selectable', 'sortable'] } },
+  render: (args) => <ApplicationsTable {...args} />,
+};
 
 export const SortAndSelect: Story = {
   name: '並べ替えと行選択',

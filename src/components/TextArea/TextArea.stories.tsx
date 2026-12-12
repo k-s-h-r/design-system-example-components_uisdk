@@ -1,5 +1,6 @@
-import type { Meta } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { TextArea } from '@/components/TextArea';
+import type { TextAreaProps } from './TextArea';
 
 const meta = {
   title: 'Component/TextArea',
@@ -9,6 +10,31 @@ const meta = {
 } satisfies Meta<typeof TextArea>;
 
 export default meta;
+
+type PlaygroundArgs = Pick<TextAreaProps, 'disabled' | 'readOnly' | 'isError' | 'placeholder'> & {
+  defaultValue: string;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    disabled: false,
+    readOnly: false,
+    isError: false,
+    placeholder: 'お問い合わせ内容を入力してください。',
+    defaultValue: '',
+  },
+  argTypes: {
+    disabled: { control: 'boolean' },
+    readOnly: { control: 'boolean' },
+    isError: { control: 'boolean' },
+    placeholder: { control: 'text' },
+    defaultValue: { control: 'text' },
+  },
+  parameters: {
+    controls: { include: ['disabled', 'readOnly', 'isError', 'placeholder', 'defaultValue'] },
+  },
+  render: (args) => <TextArea key={args.defaultValue} {...args} aria-label='お問い合わせ内容' />,
+};
 
 export const Example = (args) => (
   <div className='flex flex-col gap-4'>

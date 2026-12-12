@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import {
   AlertDialog as SdkAlertDialog,
   AlertDialogBackdrop,
@@ -8,9 +8,11 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@ui-sdk/react/alert-dialog';
+import type { ComponentProps } from 'react';
 import { Button } from '@/components/Button';
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogFooter,
   DialogHeader,
@@ -26,6 +28,50 @@ const meta = {
 } satisfies Meta<typeof Dialog>;
 
 export default meta;
+
+type PlaygroundArgs = {
+  placement: 'center' | NonNullable<ComponentProps<typeof DialogContent>['side']>;
+  closeButton: boolean;
+  closeOnOutsidePress: boolean;
+  title: string;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    placement: 'center',
+    closeButton: true,
+    closeOnOutsidePress: true,
+    title: 'ダイアログタイトル',
+  },
+  argTypes: {
+    placement: { control: 'select', options: ['center', 'top', 'bottom', 'left', 'right'] },
+    closeButton: { control: 'boolean' },
+    closeOnOutsidePress: { control: 'boolean' },
+    title: { control: 'text' },
+  },
+  parameters: {
+    controls: { include: ['placement', 'closeButton', 'closeOnOutsidePress', 'title'] },
+  },
+  render: ({ placement, closeButton, closeOnOutsidePress, title }) => (
+    <Dialog closeOnOutsidePress={closeOnOutsidePress}>
+      <DialogTrigger render={<Button size='lg' />}>ダイアログを開く</DialogTrigger>
+      <DialogOverlay>
+        <DialogContent
+          closeButton={closeButton}
+          side={placement === 'center' ? undefined : placement}
+        >
+          <DialogHeader>
+            <DialogTitle>{title}</DialogTitle>
+            <p className='text-std-16N-170'>選択した設定でダイアログを表示します。</p>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose render={<Button size='lg' />}>確認しました</DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </DialogOverlay>
+    </Dialog>
+  ),
+};
 
 export const Example = (_args) => (
   <Dialog>

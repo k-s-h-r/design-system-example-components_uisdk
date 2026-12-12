@@ -26,6 +26,40 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+type PlaygroundArgs = Pick<React.ComponentProps<typeof Button>, 'size' | 'variant'> & {
+  state: 'enabled' | 'disabled' | 'focusable-disabled';
+  text: string;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { size: 'md', state: 'enabled', text: 'ボタン', variant: 'primary' },
+  argTypes: {
+    state: {
+      control: {
+        type: 'radio',
+        labels: {
+          enabled: '有効',
+          disabled: '無効',
+          'focusable-disabled': '無効（フォーカス可能）',
+        },
+      },
+      options: ['enabled', 'disabled', 'focusable-disabled'],
+    },
+    text: { control: 'text' },
+  },
+  parameters: { controls: { include: ['variant', 'size', 'state', 'text'] } },
+  render: ({ size, state, text, variant }) => (
+    <Button
+      aria-disabled={state === 'focusable-disabled' || undefined}
+      isDisabled={state === 'disabled'}
+      size={size}
+      variant={variant}
+    >
+      {text}
+    </Button>
+  ),
+};
+
 export const PrimaryLG: Story = {
   args: {
     variant: 'primary',

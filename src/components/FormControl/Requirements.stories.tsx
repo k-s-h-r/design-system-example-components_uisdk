@@ -1,5 +1,6 @@
-import type { Meta } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { Requirements } from '@/components/FormControl';
+import type { RequirementsProps } from './Requirements';
 
 const meta = {
   title: 'Component/FormControl/Requirements',
@@ -8,6 +9,33 @@ const meta = {
 } satisfies Meta<typeof Requirements>;
 
 export default meta;
+
+type PlaygroundArgs = {
+  variant: NonNullable<RequirementsProps['variant']>;
+  children: string;
+};
+
+const requirementLabels: Record<PlaygroundArgs['variant'], string> = {
+  required: '※必須',
+  optional: '※任意',
+  readonly: '変更不可',
+  disabled: '無効',
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { variant: 'required', children: '' },
+  argTypes: {
+    variant: {
+      control: 'inline-radio',
+      options: ['required', 'optional', 'readonly', 'disabled'],
+    },
+    children: { control: 'text' },
+  },
+  parameters: { controls: { include: ['variant', 'children'] } },
+  render: ({ variant, children }) => (
+    <Requirements variant={variant}>{children || requirementLabels[variant]}</Requirements>
+  ),
+};
 
 export const Required = (args) => (
   <div>

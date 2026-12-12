@@ -65,9 +65,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
-  args: {
-    children: <ExampleBody />,
-  },
+  argTypes: { title: { control: 'text' } },
+  parameters: { controls: { include: ['bannerStyle', 'type', 'title'] } },
 };
 
 export const StandardWithClose: Story = {

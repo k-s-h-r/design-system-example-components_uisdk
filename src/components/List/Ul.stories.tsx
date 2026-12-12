@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { Ul } from '@/components/List';
 
 const meta = {
@@ -18,6 +18,25 @@ const meta = {
 } satisfies Meta<typeof Ul>;
 
 export default meta;
+
+type PlaygroundArgs = Pick<React.ComponentProps<typeof Ul>, 'hierarchicalStyles' | 'listStyle'>;
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { hierarchicalStyles: true, listStyle: 'disc' },
+  parameters: { controls: { include: ['listStyle', 'hierarchicalStyles'] } },
+  render: ({ hierarchicalStyles, listStyle }) => (
+    <Ul hierarchicalStyles={hierarchicalStyles} listStyle={listStyle}>
+      <li>利用申込書</li>
+      <li>
+        本人確認書類
+        <Ul hierarchicalStyles={hierarchicalStyles}>
+          <li>運転免許証</li>
+          <li>マイナンバーカード</li>
+        </Ul>
+      </li>
+    </Ul>
+  ),
+};
 
 export const Example = (args) => (
   <Ul {...args}>

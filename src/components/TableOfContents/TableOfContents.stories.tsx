@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useId } from 'react';
 import { Heading, HeadingTitle } from '../Heading';
-import { TableOfContents } from './TableOfContents';
+import { TableOfContents, type TableOfContentsProps } from './TableOfContents';
 
 const meta = {
   id: 'Component/TableOfContents',
@@ -37,7 +37,10 @@ const sections = [
   },
 ];
 
-function LibraryGuide({ nested }: { nested: boolean }) {
+function LibraryGuide({
+  nested,
+  headingLevel,
+}: { nested: boolean } & Pick<TableOfContentsProps, 'headingLevel'>) {
   const prefix = useId();
   const items = sections.map(({ id, label, children }) => ({
     id: `${prefix}-${id}`,
@@ -52,7 +55,7 @@ function LibraryGuide({ nested }: { nested: boolean }) {
       <Heading size='28'>
         <HeadingTitle level='h1'>中央図書館の利用案内</HeadingTitle>
       </Heading>
-      <TableOfContents items={items} />
+      <TableOfContents items={items} headingLevel={headingLevel} />
       {sections.map(({ id, label, text, children }) => (
         <section key={id} className='grid gap-4'>
           <Heading size='24'>
@@ -76,6 +79,21 @@ function LibraryGuide({ nested }: { nested: boolean }) {
     </article>
   );
 }
+
+type PlaygroundArgs = {
+  nested: boolean;
+  headingLevel: NonNullable<TableOfContentsProps['headingLevel']>;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { nested: true, headingLevel: 'h2' },
+  argTypes: {
+    nested: { control: 'boolean' },
+    headingLevel: { control: 'select', options: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] },
+  },
+  parameters: { controls: { include: ['nested', 'headingLevel'] } },
+  render: (args) => <LibraryGuide {...args} />,
+};
 
 export const Default: Story = {
   name: '1階層の目次',

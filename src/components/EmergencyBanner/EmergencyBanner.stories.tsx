@@ -4,6 +4,7 @@ import {
   EmergencyBannerBody,
   EmergencyBannerButton,
   EmergencyBannerHeading,
+  type EmergencyBannerHeadingProps,
 } from '@/components/EmergencyBanner';
 
 const meta = {
@@ -24,10 +25,25 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-function BannerContent({ withLink, newWindow = false }: { newWindow?: boolean; withLink: boolean }) {
+type PlaygroundArgs = {
+  headingLevel: EmergencyBannerHeadingProps['level'];
+  link: 'none' | 'same-tab' | 'new-tab';
+};
+
+function BannerContent({
+  headingLevel = 2,
+  withLink,
+  newWindow = false,
+}: {
+  headingLevel?: PlaygroundArgs['headingLevel'];
+  newWindow?: boolean;
+  withLink: boolean;
+}) {
   return (
     <EmergencyBanner>
-      <EmergencyBannerHeading level={2}>〇〇地区に避難準備情報が発令されました</EmergencyBannerHeading>
+      <EmergencyBannerHeading level={headingLevel}>
+        〇〇地区に避難準備情報が発令されました
+      </EmergencyBannerHeading>
       <EmergencyBannerBody>
         <div className='flex flex-col gap-2 desktop:gap-4'>
           <p className='text-std-16N-170'>
@@ -37,7 +53,11 @@ function BannerContent({ withLink, newWindow = false }: { newWindow?: boolean; w
             1時23分に○○地区に対して避難準備情報が発令されました。お年寄りの方等避難に時間がかかる方は、直ちに指定避難所へ避難してください。
           </p>
           {withLink ? (
-            <EmergencyBannerButton className='mb-2 mt-4' href='#' target={newWindow ? '_blank' : undefined}>
+            <EmergencyBannerButton
+              className='mb-2 mt-4'
+              href='#'
+              target={newWindow ? '_blank' : undefined}
+            >
               指定避難所を確認する
             </EmergencyBannerButton>
           ) : null}
@@ -46,6 +66,28 @@ function BannerContent({ withLink, newWindow = false }: { newWindow?: boolean; w
     </EmergencyBanner>
   );
 }
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { headingLevel: 2, link: 'same-tab' },
+  argTypes: {
+    headingLevel: { control: 'select', options: [1, 2, 3, 4, 5, 6] },
+    link: {
+      control: {
+        type: 'radio',
+        labels: { none: 'リンクなし', 'same-tab': '同じタブで開く', 'new-tab': '新しいタブで開く' },
+      },
+      options: ['none', 'same-tab', 'new-tab'],
+    },
+  },
+  parameters: { controls: { include: ['headingLevel', 'link'] } },
+  render: ({ headingLevel, link }) => (
+    <BannerContent
+      headingLevel={headingLevel}
+      newWindow={link === 'new-tab'}
+      withLink={link !== 'none'}
+    />
+  ),
+};
 
 export const WithoutLink: Story = {
   render: () => <BannerContent withLink={false} />,

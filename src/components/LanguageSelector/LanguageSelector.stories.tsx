@@ -28,7 +28,59 @@ const exampleLanguages = [
   { code: 'zh-tw', name: '繁体中文', url: '#' },
   { code: 'ko', name: '한국어', url: '#' },
   { code: 'es', name: 'Español', url: '#' },
-];
+] as const;
+
+type PlaygroundArgs = {
+  orientation: 'horizontal' | 'vertical';
+  isCondensed: boolean;
+  currentLanguage: (typeof exampleLanguages)[number]['code'];
+  isDisabled: boolean;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    orientation: 'horizontal',
+    isCondensed: false,
+    currentLanguage: 'ja',
+    isDisabled: false,
+  },
+  argTypes: {
+    orientation: { control: 'radio', options: ['horizontal', 'vertical'] },
+    isCondensed: { control: 'boolean' },
+    currentLanguage: { control: 'select', options: exampleLanguages.map(({ code }) => code) },
+    isDisabled: { control: 'boolean' },
+  },
+  parameters: {
+    controls: { include: ['orientation', 'isCondensed', 'currentLanguage', 'isDisabled'] },
+  },
+  render: ({ orientation, isCondensed, currentLanguage, isDisabled }) => (
+    <div className='h-80'>
+      <LanguageSelector>
+        <LanguageSelectorButton orientation={orientation} isDisabled={isDisabled}>
+          <LanguageSelectorGlobeIcon />
+          <span>Language</span>
+          <LanguageSelectorArrowIcon />
+        </LanguageSelectorButton>
+        <LanguageSelectorMenu isCondensed={isCondensed}>
+          {exampleLanguages.map(({ code, name, url }) => (
+            <LanguageSelectorMenuItem
+              key={code}
+              id={code}
+              href={url}
+              hrefLang={code}
+              lang={code}
+              isCurrent={code === currentLanguage}
+              isCondensed={isCondensed}
+              textValue={name}
+            >
+              {name}
+            </LanguageSelectorMenuItem>
+          ))}
+        </LanguageSelectorMenu>
+      </LanguageSelector>
+    </div>
+  ),
+};
 
 export const Example: Story = {
   render: () => (

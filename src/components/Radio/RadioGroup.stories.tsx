@@ -1,7 +1,8 @@
-import type { Meta } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from '@/components/Button';
 import { Description, FieldError, Label, Requirements } from '@/components/FormControl';
 import { Radio, RadioGroup } from '@/components/Radio';
+import type { RadioGroupProps } from './Radio';
 
 const meta = {
   title: 'Component/RadioGroup',
@@ -29,6 +30,51 @@ const meta = {
 } satisfies Meta<typeof RadioGroup>;
 
 export default meta;
+
+type PlaygroundArgs = Pick<
+  RadioGroupProps,
+  'orientation' | 'isRequired' | 'isDisabled' | 'isInvalid' | 'isReadOnly'
+> & { label: string; description: string };
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    label: '連絡方法',
+    description: '希望する連絡方法を選択してください。',
+    orientation: 'vertical',
+    isRequired: false,
+    isDisabled: false,
+    isInvalid: false,
+    isReadOnly: false,
+  },
+  argTypes: {
+    label: { control: 'text' },
+    description: { control: 'text' },
+    orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
+    isRequired: { control: 'boolean' },
+    isDisabled: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isReadOnly: { control: 'boolean' },
+  },
+  parameters: {
+    controls: {
+      include: [
+        'label',
+        'description',
+        'orientation',
+        'isRequired',
+        'isDisabled',
+        'isInvalid',
+        'isReadOnly',
+      ],
+    },
+  },
+  render: (args) => (
+    <RadioGroup {...args} errorMessage='連絡方法を1つ選択してください。'>
+      <Radio value='email'>メール</Radio>
+      <Radio value='phone'>電話</Radio>
+    </RadioGroup>
+  ),
+};
 
 export const Example = (args) => (
   <RadioGroup {...args}>

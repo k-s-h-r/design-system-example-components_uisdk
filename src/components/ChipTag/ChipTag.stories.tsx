@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useRef, useState } from 'react';
+import { useArgs } from 'storybook/preview-api';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { Button } from '../Button';
 import { ChipTag } from './ChipTag';
@@ -14,7 +15,23 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+type PlaygroundArgs = { label: string; disabled: boolean; removed: boolean };
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { label: '現行法令', disabled: false, removed: false },
+  parameters: { controls: { include: ['label', 'disabled', 'removed'] } },
+  render: ({ label, disabled, removed }) => {
+    const [, updateArgs] = useArgs<PlaygroundArgs>();
+
+    return removed ? (
+      <Button variant='tertiary' onPress={() => updateArgs({ removed: false })}>
+        タグを戻す
+      </Button>
+    ) : (
+      <ChipTag label={label} disabled={disabled} onRemove={() => updateArgs({ removed: true })} />
+    );
+  },
+};
 
 const initialFilters = ['現行法令', '法令', '勅令', '関連度順', '10件'];
 

@@ -95,22 +95,25 @@ const fileUploadArgs = {
 };
 
 const fileUploadArgTypes = {
-  dropAreaType: { control: false },
   maxFiles: { control: { type: 'number', min: 1, step: 1 } },
 } satisfies StoryObj<PlaygroundArgs>['argTypes'];
 
+const fileUploadControls = { include: ['maxFiles', 'maxFileSize', 'maxTotalSize'] };
+
 export const Playground: StoryObj<PlaygroundArgs> = {
-  name: 'ノーマルタイプ',
+  name: 'Playground（ノーマルタイプ）',
   argTypes: fileUploadArgTypes,
   args: { ...fileUploadArgs, dropAreaType: 'normal' },
+  parameters: { controls: fileUploadControls },
   render: (args) => <FileUploadExample {...args} />,
 };
 
 export const FullViewport: StoryObj<PlaygroundArgs> = {
-  name: 'フルビューポートタイプ',
+  name: 'Playground（フルビューポートタイプ）',
   argTypes: fileUploadArgTypes,
   args: { ...fileUploadArgs, dropAreaType: 'full-viewport' },
   parameters: {
+    controls: fileUploadControls,
     docs: {
       description: { story: 'ドロップエリアが1つだけの画面では、ページ全体にドロップできます。' },
       story: { inline: false },

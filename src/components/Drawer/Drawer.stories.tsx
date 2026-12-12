@@ -26,6 +26,37 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+type PlaygroundArgs = {
+  side: 'left' | 'right';
+  fullWidth: boolean;
+  defaultOpen: boolean;
+  title: string;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { side: 'right', fullWidth: false, defaultOpen: false, title: 'お知らせ' },
+  argTypes: {
+    side: { control: 'radio', options: ['left', 'right'] },
+    fullWidth: { control: 'boolean' },
+    defaultOpen: { control: 'boolean' },
+    title: { control: 'text' },
+  },
+  parameters: { controls: { include: ['side', 'fullWidth', 'defaultOpen', 'title'] } },
+  render: ({ side, fullWidth, defaultOpen, title }) => (
+    <Drawer key={String(defaultOpen)} side={side} defaultOpen={defaultOpen}>
+      <DrawerTrigger render={<Button size='md' variant='secondary' />}>
+        お知らせを開く
+      </DrawerTrigger>
+      <DrawerPanel title={title} fullWidth={fullWidth}>
+        <div className='space-y-4 p-4'>
+          <p>デザインシステムの更新情報をご覧いただけます。</p>
+          <Link href='https://design.digital.go.jp/dads/updates-dads/'>更新情報を確認する</Link>
+        </div>
+      </DrawerPanel>
+    </Drawer>
+  ),
+};
+
 export const Right: Story = {};
 export const Left: Story = { args: { side: 'left' } };
 export const FullWidth: Story = {

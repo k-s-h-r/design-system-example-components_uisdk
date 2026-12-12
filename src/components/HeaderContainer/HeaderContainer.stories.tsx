@@ -65,14 +65,7 @@ const meta = {
   tags: ['autodocs'],
   parameters: { layout: 'fullscreen' },
   args: {
-    logo: (
-      <a
-        className='text-dns-20B-130 hover:underline focus-visible:bg-yellow-300 focus-visible:outline-4 focus-visible:outline-black'
-        href='https://design.digital.go.jp/dads/'
-      >
-        デジタル庁デザインシステム
-      </a>
-    ),
+    logo: <SiteLogo>デジタル庁デザインシステム</SiteLogo>,
     utilities: (
       <MenuListBox label='関連情報' align='end'>
         <MenuList>
@@ -94,7 +87,23 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function ResponsiveHeader(args: HeaderContainerProps) {
+function SiteLogo({ children }: { children: string }) {
+  return (
+    <a
+      className='text-dns-20B-130 hover:underline focus-visible:bg-yellow-300 focus-visible:outline-4 focus-visible:outline-black'
+      href='https://design.digital.go.jp/dads/'
+    >
+      {children}
+    </a>
+  );
+}
+
+function ResponsiveHeader({
+  showMobileMenu = true,
+  ...args
+}: HeaderContainerProps & { showMobileMenu?: boolean }) {
+  if (!showMobileMenu) return <HeaderContainer {...args} />;
+
   return (
     <Drawer side='right'>
       <HeaderContainer
@@ -141,6 +150,45 @@ function ResponsiveHeader(args: HeaderContainerProps) {
     </Drawer>
   );
 }
+
+type PlaygroundArgs = {
+  wideLayout: NonNullable<HeaderContainerProps['wideLayout']>;
+  logoLabel: string;
+  showNavigation: boolean;
+  showUtilities: boolean;
+  showMobileMenu: boolean;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    wideLayout: 'full',
+    logoLabel: 'デジタル庁デザインシステム',
+    showNavigation: true,
+    showUtilities: true,
+    showMobileMenu: true,
+  },
+  argTypes: {
+    wideLayout: { control: 'radio', options: ['full', 'slim'] },
+    logoLabel: { control: 'text' },
+    showNavigation: { control: 'boolean' },
+    showUtilities: { control: 'boolean' },
+    showMobileMenu: { control: 'boolean' },
+  },
+  parameters: {
+    controls: {
+      include: ['wideLayout', 'logoLabel', 'showNavigation', 'showUtilities', 'showMobileMenu'],
+    },
+  },
+  render: ({ wideLayout, logoLabel, showNavigation, showUtilities, showMobileMenu }) => (
+    <ResponsiveHeader
+      wideLayout={wideLayout}
+      logo={<SiteLogo>{logoLabel}</SiteLogo>}
+      navigation={showNavigation ? navigation : undefined}
+      utilities={showUtilities ? meta.args.utilities : undefined}
+      showMobileMenu={showMobileMenu}
+    />
+  ),
+};
 
 export const WideFull: Story = { render: (args) => <ResponsiveHeader {...args} /> };
 export const WideSlim: Story = {

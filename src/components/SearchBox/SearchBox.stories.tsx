@@ -50,10 +50,11 @@ function SearchExample(props: SearchBoxProps) {
 }
 
 export const Playground: Story = {
+  parameters: { controls: { include: ['label', 'placeholder', 'submitLabel'] } },
   render: (args) => <SearchExample {...args} />,
-  play: async ({ canvasElement }) => {
+  play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
-    const input = canvas.getByRole('searchbox', { name: 'サイト内検索' });
+    const input = canvas.getByRole('searchbox', { name: args.label });
     await userEvent.type(input, '申請{Enter}');
     await expect(canvas.getByRole('status')).toHaveTextContent('「申請」で検索');
     await userEvent.click(canvas.getByRole('button', { name: '検索語をクリア' }));

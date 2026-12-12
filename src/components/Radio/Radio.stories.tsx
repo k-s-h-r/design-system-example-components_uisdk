@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Radio, RadioGroup } from '@/components/Radio';
+import type { RadioProps } from './Radio';
 
 const meta = {
   title: 'Component/Radio',
@@ -10,6 +11,37 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+type PlaygroundArgs = Pick<RadioProps, 'size' | 'isDisabled'> & {
+  label: string;
+  isInvalid: boolean;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    label: 'メール',
+    size: 'md',
+    isDisabled: false,
+    isInvalid: false,
+  },
+  argTypes: {
+    label: { control: 'text' },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    isDisabled: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+  },
+  parameters: { controls: { include: ['label', 'size', 'isDisabled', 'isInvalid'] } },
+  render: ({ label, isInvalid, ...args }) => (
+    <RadioGroup aria-label='連絡方法' isInvalid={isInvalid}>
+      <Radio {...args} value='email'>
+        {label}
+      </Radio>
+      <Radio size={args.size} value='phone'>
+        電話
+      </Radio>
+    </RadioGroup>
+  ),
+};
 
 export const Example: Story = {
   render: () => (

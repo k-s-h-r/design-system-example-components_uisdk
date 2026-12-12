@@ -16,6 +16,45 @@ const chevron = (
   </svg>
 );
 
+const links = [
+  { href: 'https://design.digital.go.jp/dads/', label: 'ホーム', section: 'home' },
+  {
+    href: 'https://design.digital.go.jp/dads/components/',
+    label: 'コンポーネント',
+    section: 'components',
+  },
+  { href: 'https://design.digital.go.jp/dads/resources/', label: 'リソース', section: 'resources' },
+] as const;
+
+type PlaygroundArgs = {
+  currentPage: 'none' | (typeof links)[number]['section'];
+  showEndIcon: boolean;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { currentPage: 'home', showEndIcon: true },
+  argTypes: {
+    currentPage: { control: 'select', options: ['none', ...links.map(({ section }) => section)] },
+    showEndIcon: { control: 'boolean' },
+  },
+  parameters: { controls: { include: ['currentPage', 'showEndIcon'] } },
+  render: ({ currentPage, showEndIcon }) => (
+    <MenuList className='w-full max-w-72'>
+      {links.map(({ href, label, section }) => (
+        <MenuListItem key={href}>
+          <MenuListLink
+            href={href}
+            aria-current={currentPage === section ? 'page' : undefined}
+            endIcon={showEndIcon ? chevron : undefined}
+          >
+            {label}
+          </MenuListLink>
+        </MenuListItem>
+      ))}
+    </MenuList>
+  ),
+};
+
 export const Example: Story = {
   args: {
     className: 'w-full max-w-72',

@@ -1,6 +1,7 @@
-import type { Meta } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { Label } from '@/components/FormControl';
 import { InputText } from '@/components/InputText';
+import type { InputProps } from './InputText';
 
 const meta = {
   title: 'Component/InputText',
@@ -12,6 +13,38 @@ const meta = {
 } satisfies Meta<typeof InputText>;
 
 export default meta;
+
+type PlaygroundArgs = Pick<
+  InputProps,
+  'size' | 'disabled' | 'readOnly' | 'isError' | 'placeholder'
+> & {
+  defaultValue: string;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    size: 'lg',
+    disabled: false,
+    readOnly: false,
+    isError: false,
+    placeholder: '例：デジタル 太郎',
+    defaultValue: '',
+  },
+  argTypes: {
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    disabled: { control: 'boolean' },
+    readOnly: { control: 'boolean' },
+    isError: { control: 'boolean' },
+    placeholder: { control: 'text' },
+    defaultValue: { control: 'text' },
+  },
+  parameters: {
+    controls: {
+      include: ['size', 'disabled', 'readOnly', 'isError', 'placeholder', 'defaultValue'],
+    },
+  },
+  render: (args) => <InputText key={args.defaultValue} {...args} aria-label='氏名' />,
+};
 
 export const Example = (args) => (
   <div className='flex flex-col gap-4'>

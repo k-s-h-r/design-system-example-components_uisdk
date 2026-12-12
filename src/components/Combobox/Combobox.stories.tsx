@@ -22,6 +22,9 @@ const appNames = [
   '統計データ検索',
 ];
 
+const prefectureNames = prefectures.map(({ label }) => label);
+const selectionArgs = { mode: 'selection', label: '都道府県', options: prefectures } as const;
+
 const meta = {
   title: 'Component/Combobox',
   component: Combobox,
@@ -32,8 +35,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {
-  args: { mode: 'selection', label: '都道府県', options: prefectures },
+type PlaygroundArgs = { mode: 'selection' | 'input'; label: string; placeholder: string };
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { mode: 'selection', label: '都道府県', placeholder: '都道府県を指定' },
+  argTypes: { mode: { control: 'radio', options: ['selection', 'input'] } },
+  parameters: { controls: { include: ['mode', 'label', 'placeholder'] } },
+  render: ({ mode, ...args }) =>
+    mode === 'input' ? (
+      <Combobox {...args} mode='input' options={prefectureNames} />
+    ) : (
+      <Combobox {...args} mode='selection' options={prefectures} />
+    ),
 };
 
 export const InputAssistance: Story = {
@@ -68,7 +81,7 @@ function ExampleForm() {
 }
 
 export const SearchForm: Story = {
-  args: Playground.args,
+  args: selectionArgs,
   render: () => <ExampleForm />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

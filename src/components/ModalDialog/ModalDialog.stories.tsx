@@ -32,6 +32,47 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+type PlaygroundArgs = {
+  width: 'fit-content' | '32rem' | '36rem';
+  scroll: 'outer' | 'inner';
+  heading: string;
+  showActions: boolean;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { width: '32rem', scroll: 'outer', heading: '提出書類について', showActions: true },
+  argTypes: {
+    width: { control: 'select', options: ['fit-content', '32rem', '36rem'] },
+    scroll: { control: 'radio', options: ['outer', 'inner'] },
+    heading: { control: 'text' },
+    showActions: { control: 'boolean' },
+  },
+  parameters: { controls: { include: ['width', 'scroll', 'heading', 'showActions'] } },
+  render: ({ width, scroll, heading, showActions }) => (
+    <ModalDialog>
+      <ModalDialogTrigger render={<Button size='lg' />}>提出書類の詳細を表示</ModalDialogTrigger>
+      <ModalDialogContent scroll={scroll} width={width}>
+        <ModalDialogHeader>
+          <ModalDialogHeading>{heading}</ModalDialogHeading>
+          {!showActions && <ModalDialogClose />}
+        </ModalDialogHeader>
+        {scroll === 'inner' ? (
+          <ModalDialogScrollArea aria-label='提出書類の詳細'>
+            <LongBody />
+          </ModalDialogScrollArea>
+        ) : (
+          <LongBody />
+        )}
+        {showActions && (
+          <ModalDialogActions>
+            <ModalDialogAction render={<Button size='lg' />}>確認しました</ModalDialogAction>
+          </ModalDialogActions>
+        )}
+      </ModalDialogContent>
+    </ModalDialog>
+  ),
+};
+
 export const Confirmation: Story = {
   name: '操作の確認',
   render: () => (

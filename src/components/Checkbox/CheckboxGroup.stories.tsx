@@ -1,7 +1,8 @@
-import type { Meta } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from '@/components/Button';
 import { Checkbox, CheckboxGroup } from '@/components/Checkbox';
 import { Description, FieldError, Label, Requirements } from '@/components/FormControl';
+import type { CheckboxGroupProps } from './CheckboxGroup';
 
 const meta = {
   title: 'Component/CheckboxGroup',
@@ -29,6 +30,51 @@ const meta = {
 } satisfies Meta<typeof CheckboxGroup>;
 
 export default meta;
+
+type PlaygroundArgs = Pick<
+  CheckboxGroupProps,
+  'orientation' | 'isRequired' | 'isDisabled' | 'isInvalid' | 'isReadOnly'
+> & { label: string; description: string };
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    label: '通知の種類',
+    description: '受け取りたい通知を選択してください。',
+    orientation: 'vertical',
+    isRequired: false,
+    isDisabled: false,
+    isInvalid: false,
+    isReadOnly: false,
+  },
+  argTypes: {
+    label: { control: 'text' },
+    description: { control: 'text' },
+    orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
+    isRequired: { control: 'boolean' },
+    isDisabled: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isReadOnly: { control: 'boolean' },
+  },
+  parameters: {
+    controls: {
+      include: [
+        'label',
+        'description',
+        'orientation',
+        'isRequired',
+        'isDisabled',
+        'isInvalid',
+        'isReadOnly',
+      ],
+    },
+  },
+  render: (args) => (
+    <CheckboxGroup {...args} errorMessage='1つ以上選択してください。'>
+      <Checkbox value='applications'>申請の進捗</Checkbox>
+      <Checkbox value='announcements'>システムからのお知らせ</Checkbox>
+    </CheckboxGroup>
+  ),
+};
 
 export const Example = (args) => (
   <CheckboxGroup {...args}>

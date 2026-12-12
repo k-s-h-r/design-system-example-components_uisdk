@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ProgressIndicator } from '@/components/ProgressIndicator';
+import { ProgressIndicator, type ProgressIndicatorProps } from '@/components/ProgressIndicator';
 
 const meta = {
   title: 'Component/ProgressIndicator',
@@ -20,6 +20,32 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+type PlaygroundArgs = Pick<ProgressIndicatorProps, 'label' | 'value'> & {
+  determinate: boolean;
+  variant: 'auto' | NonNullable<ProgressIndicatorProps['variant']>;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { determinate: true, label: 'ファイルをアップロード中', value: 40, variant: 'auto' },
+  argTypes: {
+    determinate: { control: 'boolean' },
+    label: { control: 'text' },
+    value: { control: { type: 'range', min: 0, max: 100, step: 1 }, if: { arg: 'determinate' } },
+    variant: {
+      control: { type: 'select', labels: { auto: '自動' } },
+      options: ['auto', 'hourglass', 'linear', 'circle'],
+    },
+  },
+  parameters: { controls: { include: ['variant', 'determinate', 'value', 'label'] } },
+  render: ({ determinate, label, value, variant }) => (
+    <ProgressIndicator
+      label={label}
+      value={determinate ? value : undefined}
+      variant={variant === 'auto' ? undefined : variant}
+    />
+  ),
+};
 
 export const Indeterminate: Story = {
   name: '画面の一部を読み込み中',

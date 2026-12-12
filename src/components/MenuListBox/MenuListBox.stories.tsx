@@ -27,6 +27,29 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+type PlaygroundArgs = {
+  label: string;
+  align: 'start' | 'end';
+  defaultOpen: boolean;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { label: '関連ページ', align: 'start', defaultOpen: false },
+  argTypes: {
+    label: { control: 'text' },
+    align: { control: 'radio', options: ['start', 'end'] },
+    defaultOpen: { control: 'boolean' },
+  },
+  parameters: { controls: { include: ['label', 'align', 'defaultOpen'] } },
+  render: ({ label, align, defaultOpen }) => (
+    <div className='flex min-h-48 justify-center'>
+      <MenuListBox key={String(defaultOpen)} label={label} align={align} defaultOpen={defaultOpen}>
+        {meta.args.children}
+      </MenuListBox>
+    </div>
+  ),
+};
+
 export const Example: Story = {};
 
 export const EndAligned: Story = {

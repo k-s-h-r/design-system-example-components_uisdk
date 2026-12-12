@@ -20,6 +20,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: StoryObj<{ opened: boolean; label: string }> = {
   args: { opened: false, label: 'ダミーテキストとは何ですか？' },
+  parameters: { controls: { include: ['opened', 'label'] } },
   render: ({ opened, label }) => {
     const [, updateArgs] = useArgs<{ opened: boolean; label: string }>();
 

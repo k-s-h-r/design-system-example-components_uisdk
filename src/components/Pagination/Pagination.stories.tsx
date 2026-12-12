@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import type { ComponentProps } from 'react';
+import { useArgs, useEffect } from 'storybook/preview-api';
 import { Pagination } from '@/components/Pagination';
 
 const meta: Meta<typeof Pagination> = {
@@ -10,6 +12,46 @@ const meta: Meta<typeof Pagination> = {
 };
 
 export default meta;
+
+type PlaygroundArgs = Pick<
+  ComponentProps<typeof Pagination>,
+  'value' | 'total' | 'siblings' | 'isSimple' | 'withControl' | 'withEdge'
+>;
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { value: 5, total: 10, siblings: 3, isSimple: false, withControl: true, withEdge: true },
+  argTypes: {
+    value: { control: { type: 'range', min: 1, max: 100, step: 1 } },
+    total: { control: { type: 'range', min: 1, max: 100, step: 1 } },
+    siblings: {
+      control: { type: 'range', min: 0, max: 5, step: 1 },
+      if: { arg: 'isSimple', truthy: false },
+    },
+    isSimple: { control: 'boolean' },
+    withControl: { control: 'boolean' },
+    withEdge: { control: 'boolean' },
+  },
+  parameters: {
+    controls: { include: ['value', 'total', 'siblings', 'isSimple', 'withControl', 'withEdge'] },
+  },
+  render: function Render({ value, total, ...args }) {
+    const [, updateArgs] = useArgs<PlaygroundArgs>();
+    const currentPage = Math.min(value, total);
+
+    useEffect(() => {
+      if (currentPage !== value) updateArgs({ value: currentPage });
+    }, [currentPage, value, updateArgs]);
+
+    return (
+      <Pagination
+        {...args}
+        value={currentPage}
+        total={total}
+        getItemProps={(page) => ({ onPress: () => updateArgs({ value: page }) })}
+      />
+    );
+  },
+};
 
 export const Default: StoryObj<typeof Pagination> = {
   args: {

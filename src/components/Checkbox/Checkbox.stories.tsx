@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
+import { useArgs } from 'storybook/preview-api';
 import { Button } from '@/components/Button';
 import { Checkbox } from '@/components/Checkbox';
+import type { CheckboxProps } from './Checkbox';
 
 const meta = {
   title: 'Component/Checkbox',
@@ -12,6 +14,50 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+type PlaygroundArgs = Pick<
+  CheckboxProps,
+  'checked' | 'size' | 'isDisabled' | 'isInvalid' | 'isReadOnly'
+> & {
+  label: string;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    label: '更新通知を受け取る',
+    checked: false,
+    size: 'md',
+    isDisabled: false,
+    isInvalid: false,
+    isReadOnly: false,
+  },
+  argTypes: {
+    label: { control: 'text' },
+    checked: {
+      control: {
+        type: 'inline-radio',
+        labels: { false: '未選択', true: '選択済み', indeterminate: '一部選択' },
+      },
+      options: [false, true, 'indeterminate'],
+    },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    isDisabled: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isReadOnly: { control: 'boolean' },
+  },
+  parameters: {
+    controls: { include: ['label', 'checked', 'size', 'isDisabled', 'isInvalid', 'isReadOnly'] },
+  },
+  render: ({ label, ...args }) => {
+    const [, updateArgs] = useArgs<PlaygroundArgs>();
+
+    return (
+      <Checkbox {...args} onCheckedChange={(checked) => updateArgs({ checked })}>
+        {label}
+      </Checkbox>
+    );
+  },
+};
 
 export const Example: Story = {
   render: () => (

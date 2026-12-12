@@ -19,6 +19,41 @@ export default meta;
 
 type Story = StoryObj<typeof Breadcrumbs>;
 
+type PlaygroundArgs = {
+  separator: 'chevron' | 'slash';
+  showLabel: boolean;
+  currentPage: string;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { separator: 'chevron', showLabel: false, currentPage: '採用情報' },
+  argTypes: {
+    separator: { control: 'radio', options: ['chevron', 'slash'] },
+    showLabel: { control: 'boolean' },
+    currentPage: { control: 'text' },
+  },
+  parameters: { controls: { include: ['separator', 'showLabel', 'currentPage'] } },
+  render: function Render({ separator, showLabel, currentPage }) {
+    const labelId = useId();
+    const itemSeparator = separator === 'slash' ? '/' : undefined;
+
+    return (
+      <Breadcrumbs aria-labelledby={labelId}>
+        <BreadcrumbsLabel id={labelId} className={showLabel ? undefined : 'sr-only'}>
+          現在位置{showLabel && '：'}
+        </BreadcrumbsLabel>
+        <Breadcrumb href='https://www.digital.go.jp/' separator={itemSeparator}>
+          ホーム
+        </Breadcrumb>
+        <Breadcrumb href='https://www.digital.go.jp/about' separator={itemSeparator}>
+          組織情報
+        </Breadcrumb>
+        <Breadcrumb separator={itemSeparator}>{currentPage}</Breadcrumb>
+      </Breadcrumbs>
+    );
+  },
+};
+
 export const Default: Story = {
   render: (args) => {
     const breadcrumbsId = useId();

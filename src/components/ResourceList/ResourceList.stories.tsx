@@ -4,7 +4,7 @@ import { ChipLabel } from '../ChipLabel';
 import { Heading, HeadingTitle } from '../Heading';
 import { Link } from '../Link';
 import { Radio, RadioGroup } from '../Radio';
-import { ResourceList, ResourceListItem } from './ResourceList';
+import { ResourceList, ResourceListItem, type ResourceListProps } from './ResourceList';
 
 const meta = {
   id: 'Component/ResourceList',
@@ -31,20 +31,27 @@ const files = [
   },
 ];
 
-export const Default: Story = {
-  name: 'ファイル一覧',
-  render: () => (
-    <ResourceList className='max-w-2xl' aria-label='公開データ'>
+type PlaygroundArgs = Pick<ResourceListProps, 'variant'> & {
+  showActions: boolean;
+  showFileType: boolean;
+};
+
+function FileList({ showActions = true, showFileType = false, variant }: Partial<PlaygroundArgs>) {
+  return (
+    <ResourceList className='max-w-2xl' aria-label='公開データ' variant={variant}>
       {files.map(({ name, download, csv, updated }) => (
         <ResourceListItem
           key={download}
+          leading={showFileType ? <ChipLabel variant='outline'>CSV</ChipLabel> : undefined}
           actions={
-            <Link
-              download={download}
-              href={`data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`}
-            >
-              <span className='sr-only'>{name}の</span>CSVを保存
-            </Link>
+            showActions ? (
+              <Link
+                download={download}
+                href={`data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`}
+              >
+                <span className='sr-only'>{name}の</span>CSVを保存
+              </Link>
+            ) : undefined
           }
         >
           <Heading size='18'>
@@ -54,8 +61,21 @@ export const Default: Story = {
         </ResourceListItem>
       ))}
     </ResourceList>
-  ),
+  );
+}
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { showActions: true, showFileType: false, variant: 'divided' },
+  argTypes: {
+    showActions: { control: 'boolean' },
+    showFileType: { control: 'boolean' },
+    variant: { control: 'radio', options: ['divided', 'outlined'] },
+  },
+  parameters: { controls: { include: ['variant', 'showFileType', 'showActions'] } },
+  render: (args) => <FileList {...args} />,
 };
+
+export const Default: Story = { name: 'ファイル一覧', render: () => <FileList /> };
 
 const rooms = [
   { value: 'a', name: '会議室A', capacity: '定員6名', unavailable: false },

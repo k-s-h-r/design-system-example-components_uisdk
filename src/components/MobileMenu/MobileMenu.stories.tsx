@@ -83,5 +83,31 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+type PlaygroundArgs = {
+  variant: NonNullable<MobileMenuProps['variant']>;
+  backLabel: string;
+  groupLabel: string;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { variant: 'accordion', backLabel: '戻る', groupLabel: '手続き' },
+  argTypes: {
+    variant: { control: 'radio', options: ['accordion', 'slide'] },
+    backLabel: { control: 'text', if: { arg: 'variant', eq: 'slide' } },
+    groupLabel: { control: 'text' },
+  },
+  parameters: { controls: { include: ['variant', 'backLabel', 'groupLabel'] } },
+  render: ({ variant, backLabel, groupLabel }) => (
+    <MenuExample
+      aria-label={meta.args['aria-label']}
+      items={meta.args.items.map((item) =>
+        item.kind === 'group' ? { ...item, label: groupLabel } : item,
+      )}
+      variant={variant}
+      backLabel={backLabel}
+    />
+  ),
+};
+
 export const Accordion: Story = { args: { variant: 'accordion' } };
 export const Slide: Story = { args: { variant: 'slide' } };

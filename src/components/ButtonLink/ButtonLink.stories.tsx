@@ -20,6 +20,30 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+type PlaygroundArgs = Pick<React.ComponentProps<typeof ButtonLink>, 'size' | 'variant'> & {
+  isDisabled: boolean;
+  text: string;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { isDisabled: false, size: 'md', text: 'ボタンリンク', variant: 'primary' },
+  argTypes: {
+    isDisabled: { control: 'boolean' },
+    text: { control: 'text' },
+  },
+  parameters: { controls: { include: ['variant', 'size', 'isDisabled', 'text'] } },
+  render: ({ isDisabled, size, text, variant }) => (
+    <ButtonLink
+      href='https://design.digital.go.jp/dads/'
+      isDisabled={isDisabled}
+      size={size}
+      variant={variant}
+    >
+      {text}
+    </ButtonLink>
+  ),
+};
+
 export const PrimaryLG: Story = {
   args: {
     href: '#',

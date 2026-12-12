@@ -19,6 +19,38 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+type PlaygroundArgs = {
+  alt: string;
+  caption: string;
+  showCaption: boolean;
+  width: 360 | 540 | 720;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    alt: '駅前を出て公園の北側を通り、橋を渡って図書館に向かう徒歩経路',
+    caption: '駅前から中央図書館までは徒歩約8分です。',
+    showCaption: true,
+    width: 720,
+  },
+  argTypes: {
+    alt: { control: 'text' },
+    caption: { control: 'text', if: { arg: 'showCaption' } },
+    showCaption: { control: 'boolean' },
+    width: { control: 'inline-radio', options: [360, 540, 720] },
+  },
+  parameters: { controls: { include: ['width', 'alt', 'showCaption', 'caption'] } },
+  render: ({ alt, caption, showCaption, width }) => (
+    <Image
+      alt={alt}
+      caption={showCaption ? caption : undefined}
+      height={(width * 404) / 720}
+      src={libraryRoute}
+      width={width}
+    />
+  ),
+};
+
 export const Default: Story = { name: '画像' };
 
 export const WithCaption: Story = {

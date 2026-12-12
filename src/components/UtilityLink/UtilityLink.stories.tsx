@@ -10,6 +10,48 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+type PlaygroundArgs = {
+  label: string;
+  href: string;
+  target: '_self' | '_blank';
+  showLeadingIcon: boolean;
+  showExternalIcon: boolean;
+  isDisabled: boolean;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: {
+    label: 'デジタル庁',
+    href: 'https://www.digital.go.jp/',
+    target: '_blank',
+    showLeadingIcon: true,
+    showExternalIcon: true,
+    isDisabled: false,
+  },
+  argTypes: {
+    label: { control: 'text' },
+    href: { control: 'text' },
+    target: { control: 'radio', options: ['_self', '_blank'] },
+    showLeadingIcon: { control: 'boolean' },
+    showExternalIcon: { control: 'boolean', if: { arg: 'target', eq: '_blank' } },
+    isDisabled: { control: 'boolean' },
+  },
+  parameters: {
+    controls: {
+      include: ['label', 'href', 'target', 'showLeadingIcon', 'showExternalIcon', 'isDisabled'],
+    },
+  },
+  render: ({ label, showLeadingIcon, showExternalIcon, ...args }) => (
+    <UtilityLink
+      {...args}
+      leadingIcon={showLeadingIcon ? '※' : undefined}
+      trailingIcon={showExternalIcon ? undefined : false}
+    >
+      {label}
+    </UtilityLink>
+  ),
+};
+
 export const Example: Story = {
   render: () => {
     return (

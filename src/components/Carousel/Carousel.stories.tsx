@@ -34,6 +34,31 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+type PlaygroundArgs = {
+  slideCount: 1 | 2 | 3;
+  width: 'wide' | 'narrow';
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { slideCount: 3, width: 'wide' },
+  argTypes: {
+    slideCount: { control: 'inline-radio', options: [1, 2, 3] },
+    width: {
+      control: { type: 'radio', labels: { wide: '広い', narrow: '狭い' } },
+      options: ['wide', 'narrow'],
+    },
+  },
+  parameters: { controls: { include: ['slideCount', 'width'] } },
+  render: ({ slideCount, width }) => (
+    <Carousel
+      className={width === 'narrow' ? 'max-w-sm' : 'max-w-6xl'}
+      key={slideCount}
+      label='自然公園の風景'
+      slides={slides.slice(0, slideCount)}
+    />
+  ),
+};
+
 export const Container: Story = {
   name: 'コンテナタイプ',
   render: (args) => (

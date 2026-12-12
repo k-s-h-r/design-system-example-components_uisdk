@@ -36,6 +36,24 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+type PlaygroundArgs = {
+  orientation: 'horizontal' | 'vertical';
+  openLabel: string;
+  closeLabel: string;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { orientation: 'horizontal', openLabel: 'メニュー', closeLabel: '閉じる' },
+  argTypes: {
+    orientation: { control: 'radio', options: ['horizontal', 'vertical'] },
+    openLabel: { control: 'text' },
+    closeLabel: { control: 'text' },
+  },
+  parameters: { controls: { include: ['orientation', 'openLabel', 'closeLabel'] } },
+  render: ({ orientation, openLabel, closeLabel }) =>
+    meta.render({ orientation, label: { open: openLabel, close: closeLabel } }),
+};
+
 export const HorizontalJapaneseLabel: Story = {
   args: {
     orientation: 'horizontal',

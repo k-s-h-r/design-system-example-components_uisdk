@@ -16,6 +16,48 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+type PlaygroundArgs = Pick<React.ComponentProps<typeof Card>, 'layout'> & {
+  showActions: boolean;
+  showMedia: boolean;
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { layout: 'vertical', showActions: true, showMedia: true },
+  argTypes: {
+    layout: {
+      control: 'radio',
+      options: ['vertical', 'horizontal'],
+      if: { arg: 'showMedia' },
+    },
+    showActions: { control: 'boolean' },
+    showMedia: { control: 'boolean' },
+  },
+  parameters: { controls: { include: ['layout', 'showMedia', 'showActions'] } },
+  render: ({ layout, showActions, showMedia }) => (
+    <Card
+      actions={showActions ? <Link href={libraryRoute}>経路図を開く</Link> : undefined}
+      className='max-w-2xl'
+      layout={layout}
+      media={
+        showMedia ? (
+          <Image
+            src={libraryRoute}
+            alt='中央図書館への経路図'
+            width={720}
+            height={404}
+            className='w-full sm:h-full sm:object-cover'
+          />
+        ) : undefined
+      }
+    >
+      <Heading size='20'>
+        <HeadingTitle level='h2'>中央図書館へのアクセス</HeadingTitle>
+      </Heading>
+      <p>駅前から約8分です。公園の北側を通って橋を渡ります。</p>
+    </Card>
+  ),
+};
+
 export const Default: Story = {
   name: 'テキストカード',
   args: {
