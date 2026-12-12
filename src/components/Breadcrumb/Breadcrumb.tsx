@@ -1,7 +1,6 @@
-import { twMerge } from 'cn';
 import React from 'react';
 import { Link, type LinkProps } from '../Link';
-import { tv } from '../utils';
+import { tv, twMerge } from '../utils';
 
 export type BreadcrumbItemData = {
   id?: React.Key;
@@ -9,11 +8,14 @@ export type BreadcrumbItemData = {
 } & Omit<LinkProps, 'children' | 'className'>;
 
 const defaultSeparator = (
-  <svg width='16' height='16' viewBox='0 0 16 16' fill='none' aria-hidden={true}>
-    <path
-      d='M6.71 11.96L6 11.25L9.27 7.98L6 4.71L6.71 4L10.69 7.98L6.71 11.96Z'
-      fill='currentColor'
-    />
+  <svg
+    className='mx-px inline-block size-3 align-middle text-solid-gray-900'
+    width='12'
+    height='12'
+    viewBox='0 0 12 12'
+    aria-hidden={true}
+  >
+    <path d='M4.5 11L4 10.5L8 6.5L4 2.5L4.5 2L9 6.5L4.5 11Z' fill='currentColor' />
   </svg>
 );
 
@@ -23,7 +25,7 @@ export function BreadcrumbsLabel(props: BreadcrumbsLabelProps) {
   const { children, className, ...rest } = props;
 
   return (
-    <span className={className} {...rest}>
+    <span className={twMerge('shrink-0', className)} {...rest}>
       {children}
     </span>
   );
@@ -51,6 +53,7 @@ function flattenBreadcrumbChildren(children: React.ReactNode, parentKey = ''): R
 
 export function Breadcrumbs<T extends object>({
   children,
+  className,
   items,
   listClassName,
   onAction,
@@ -73,9 +76,13 @@ export function Breadcrumbs<T extends object>({
   );
 
   return (
-    <nav aria-label={props['aria-labelledby'] ? undefined : '現在位置'} {...props}>
+    <nav
+      aria-label={props['aria-labelledby'] ? undefined : '現在位置'}
+      className={twMerge('flex gap-x-1 text-std-16N-170 text-solid-gray-800', className)}
+      {...props}
+    >
       {otherChildren}
-      <ol className={twMerge('inline', listClassName)}>
+      <ol className={twMerge('min-w-0', listClassName)}>
         {breadcrumbs.map((child, index) =>
           React.cloneElement(child, {
             isCurrent: index === breadcrumbs.length - 1,
@@ -95,10 +102,10 @@ const breadcrumbStyles = tv({
   variants: {
     isCurrent: {
       true: '',
-      false: 'text-blue-1000',
+      false:
+        'text-blue-1000 decoration-1 visited:text-blue-1000 hover:text-blue-900 active:text-orange-800 focus-visible:rounded-4',
     },
   },
-  defaultVariants: {},
 });
 
 export interface BreadcrumbProps extends Omit<LinkProps, 'className' | 'id'> {
@@ -137,7 +144,7 @@ export function Breadcrumb(props: BreadcrumbProps) {
           >
             {children}
           </Link>
-          <span className='mx-2 inline-block align-middle' aria-hidden={true}>
+          <span className="before:content-['_'] after:content-['_']" aria-hidden={true}>
             {separator}
           </span>
         </>
