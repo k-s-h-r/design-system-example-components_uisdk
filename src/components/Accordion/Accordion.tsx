@@ -22,14 +22,13 @@ const accordionSummary = tv({
   base: [
     'focus-visible:outline-4 focus-visible:outline-black focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-yellow-300',
     'group/summary relative block w-full cursor-default',
-    'py-2 pl-[calc(var(--icon-size)+(--spacing(3)))] pr-2 text-left',
-    'desktop:py-3.5 desktop:pl-[calc(var(--icon-size)+(--spacing(5)))] desktop:pr-4',
-    'hover:bg-solid-gray-50',
+    'py-2 pl-[calc(var(--icon-size)+(--spacing(3)))] pr-2 text-left text-std-16N-170 text-solid-gray-800',
+    'desktop:py-4 desktop:pl-[calc(var(--icon-size)+(--spacing(5)))] desktop:pr-4 desktop:text-std-18N-160',
+    'hover:not-focus-visible:bg-solid-gray-50',
     'focus-visible:rounded-4 focus-visible:bg-yellow-300',
     'data-disabled:hover:bg-transparent data-disabled:text-solid-gray-400',
     'aria-disabled:hover:bg-transparent aria-disabled:text-solid-gray-400 aria-disabled:pointer-events-none',
   ],
-  variants: {},
 });
 
 const accordionIconContainer = tv({
@@ -62,11 +61,11 @@ const accordionContent = tv({
 const accordionBackLink = tv({
   base: [
     'focus-visible:outline-4 focus-visible:outline-black focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-yellow-300',
-    'flex w-fit items-start gap-1.5 rounded',
-    'text-blue-1000 underline underline-offset-[calc(3*var(--px-to-rem))]',
-    'hover:text-blue-1000 hover:decoration-[calc(3*var(--px-to-rem))]',
+    'flex w-fit items-start gap-1.5 focus-visible:rounded-4',
+    'text-blue-1000 underline decoration-1 underline-offset-[calc(3*var(--px-to-rem))] [text-spacing-trim:trim-start]',
+    'hover:text-blue-900 hover:decoration-[calc(3*var(--px-to-rem))]',
     'active:text-orange-800 active:decoration-1',
-    'focus-visible:bg-yellow-300 focus-visible:text-blue-1000',
+    'focus-visible:bg-yellow-300',
   ],
 });
 
@@ -136,18 +135,13 @@ export function AccordionDefaultIcon(props: AccordionDefaultIconProps) {
     <svg
       aria-hidden={true}
       className={accordionDefaultIcon({ className })}
-      width='20'
-      height='20'
-      viewBox='0 0 20 20'
+      width='24'
+      height='24'
+      viewBox='0 0 24 24'
       fill='none'
       {...rest}
     >
-      <g>
-        <path
-          d='M16.668 5.5L10.0013 12.1667L3.33464 5.5L2.16797 6.66667L10.0013 14.5L17.8346 6.66667L16.668 5.5Z'
-          fill='currentColor'
-        />
-      </g>
+      <path d='M3.3 7.3L12 16L20.7 7.3' stroke='currentColor' strokeWidth='2' />
     </svg>
   );
 }
@@ -199,8 +193,10 @@ export function AccordionSummary({
   return <AccordionHeader>{trigger}</AccordionHeader>;
 }
 
-export interface AccordionContentProps
-  extends Omit<React.ComponentProps<typeof AccordionPanel>, 'className'> {
+export interface AccordionContentProps extends Omit<
+  React.ComponentProps<typeof AccordionPanel>,
+  'className'
+> {
   panelClassName?: React.ComponentProps<typeof AccordionPanel>['className'];
   className?: string;
 }
@@ -243,12 +239,11 @@ export function AccordionBackLink(props: AccordionBackLinkProps) {
         viewBox='0 0 24 24'
         fill='none'
       >
-        <g>
-          <path
-            d='M5 7L7 7L7 14.1C7 15.15 7.33333 16.0625 8 16.8375C8.66667 17.6125 9.5 18 10.5 18C11.5 18 12.3333 17.6125 13 16.8375C13.6667 16.0625 14 15.15 14 14.1L14 7.8L11.4 10.4L10 9L15 4L20 9L18.6 10.4L16 7.8V14.1C16 15.7167 15.475 17.1042 14.425 18.2625C13.375 19.4208 12.0667 20 10.5 20C8.93333 20 7.625 19.4208 6.575 18.2625C5.525 17.1042 5 15.7167 5 14.1L5 7Z'
-            fill='currentColor'
-          />
-        </g>
+        <path
+          d='M6 7V14.5C6 16.8 8.2 19 10.5 19C12.8 19 15 16.8 15 14.5V6M10.709 9.7L15 5.414L19.291 9.7'
+          stroke='currentColor'
+          strokeWidth='2'
+        />
       </svg>
       {children}
     </NativeLink>
